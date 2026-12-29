@@ -412,7 +412,11 @@ export const ModelName = {
   ElectionRuleSet: 'ElectionRuleSet',
   RuleVersion: 'RuleVersion',
   RuleExecution: 'RuleExecution',
-  ElectionAuditAnchor: 'ElectionAuditAnchor'
+  ElectionAuditAnchor: 'ElectionAuditAnchor',
+  LedgerDeployment: 'LedgerDeployment',
+  ElectionLedger: 'ElectionLedger',
+  LedgerCheckpoint: 'LedgerCheckpoint',
+  LedgerWitness: 'LedgerWitness'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -428,7 +432,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "student" | "class" | "election" | "candidate" | "eligibility" | "voteParticipation" | "ballot" | "electionSimulationSession" | "rule" | "ruleCondition" | "ruleGroup" | "ruleGroupItem" | "electionRuleSet" | "ruleVersion" | "ruleExecution" | "electionAuditAnchor"
+    modelProps: "student" | "class" | "election" | "candidate" | "eligibility" | "voteParticipation" | "ballot" | "electionSimulationSession" | "rule" | "ruleCondition" | "ruleGroup" | "ruleGroupItem" | "electionRuleSet" | "ruleVersion" | "ruleExecution" | "electionAuditAnchor" | "ledgerDeployment" | "electionLedger" | "ledgerCheckpoint" | "ledgerWitness"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1616,6 +1620,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    LedgerDeployment: {
+      payload: Prisma.$LedgerDeploymentPayload<ExtArgs>
+      fields: Prisma.LedgerDeploymentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LedgerDeploymentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerDeploymentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LedgerDeploymentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerDeploymentPayload>
+        }
+        findFirst: {
+          args: Prisma.LedgerDeploymentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerDeploymentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LedgerDeploymentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerDeploymentPayload>
+        }
+        findMany: {
+          args: Prisma.LedgerDeploymentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerDeploymentPayload>[]
+        }
+        create: {
+          args: Prisma.LedgerDeploymentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerDeploymentPayload>
+        }
+        createMany: {
+          args: Prisma.LedgerDeploymentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LedgerDeploymentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerDeploymentPayload>[]
+        }
+        delete: {
+          args: Prisma.LedgerDeploymentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerDeploymentPayload>
+        }
+        update: {
+          args: Prisma.LedgerDeploymentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerDeploymentPayload>
+        }
+        deleteMany: {
+          args: Prisma.LedgerDeploymentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LedgerDeploymentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LedgerDeploymentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerDeploymentPayload>[]
+        }
+        upsert: {
+          args: Prisma.LedgerDeploymentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerDeploymentPayload>
+        }
+        aggregate: {
+          args: Prisma.LedgerDeploymentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLedgerDeployment>
+        }
+        groupBy: {
+          args: Prisma.LedgerDeploymentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LedgerDeploymentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LedgerDeploymentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LedgerDeploymentCountAggregateOutputType> | number
+        }
+      }
+    }
+    ElectionLedger: {
+      payload: Prisma.$ElectionLedgerPayload<ExtArgs>
+      fields: Prisma.ElectionLedgerFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ElectionLedgerFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ElectionLedgerPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ElectionLedgerFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ElectionLedgerPayload>
+        }
+        findFirst: {
+          args: Prisma.ElectionLedgerFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ElectionLedgerPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ElectionLedgerFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ElectionLedgerPayload>
+        }
+        findMany: {
+          args: Prisma.ElectionLedgerFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ElectionLedgerPayload>[]
+        }
+        create: {
+          args: Prisma.ElectionLedgerCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ElectionLedgerPayload>
+        }
+        createMany: {
+          args: Prisma.ElectionLedgerCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ElectionLedgerCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ElectionLedgerPayload>[]
+        }
+        delete: {
+          args: Prisma.ElectionLedgerDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ElectionLedgerPayload>
+        }
+        update: {
+          args: Prisma.ElectionLedgerUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ElectionLedgerPayload>
+        }
+        deleteMany: {
+          args: Prisma.ElectionLedgerDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ElectionLedgerUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ElectionLedgerUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ElectionLedgerPayload>[]
+        }
+        upsert: {
+          args: Prisma.ElectionLedgerUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ElectionLedgerPayload>
+        }
+        aggregate: {
+          args: Prisma.ElectionLedgerAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateElectionLedger>
+        }
+        groupBy: {
+          args: Prisma.ElectionLedgerGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ElectionLedgerGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ElectionLedgerCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ElectionLedgerCountAggregateOutputType> | number
+        }
+      }
+    }
+    LedgerCheckpoint: {
+      payload: Prisma.$LedgerCheckpointPayload<ExtArgs>
+      fields: Prisma.LedgerCheckpointFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LedgerCheckpointFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerCheckpointPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LedgerCheckpointFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerCheckpointPayload>
+        }
+        findFirst: {
+          args: Prisma.LedgerCheckpointFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerCheckpointPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LedgerCheckpointFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerCheckpointPayload>
+        }
+        findMany: {
+          args: Prisma.LedgerCheckpointFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerCheckpointPayload>[]
+        }
+        create: {
+          args: Prisma.LedgerCheckpointCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerCheckpointPayload>
+        }
+        createMany: {
+          args: Prisma.LedgerCheckpointCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LedgerCheckpointCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerCheckpointPayload>[]
+        }
+        delete: {
+          args: Prisma.LedgerCheckpointDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerCheckpointPayload>
+        }
+        update: {
+          args: Prisma.LedgerCheckpointUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerCheckpointPayload>
+        }
+        deleteMany: {
+          args: Prisma.LedgerCheckpointDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LedgerCheckpointUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LedgerCheckpointUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerCheckpointPayload>[]
+        }
+        upsert: {
+          args: Prisma.LedgerCheckpointUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerCheckpointPayload>
+        }
+        aggregate: {
+          args: Prisma.LedgerCheckpointAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLedgerCheckpoint>
+        }
+        groupBy: {
+          args: Prisma.LedgerCheckpointGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LedgerCheckpointGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LedgerCheckpointCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LedgerCheckpointCountAggregateOutputType> | number
+        }
+      }
+    }
+    LedgerWitness: {
+      payload: Prisma.$LedgerWitnessPayload<ExtArgs>
+      fields: Prisma.LedgerWitnessFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LedgerWitnessFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerWitnessPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LedgerWitnessFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerWitnessPayload>
+        }
+        findFirst: {
+          args: Prisma.LedgerWitnessFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerWitnessPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LedgerWitnessFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerWitnessPayload>
+        }
+        findMany: {
+          args: Prisma.LedgerWitnessFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerWitnessPayload>[]
+        }
+        create: {
+          args: Prisma.LedgerWitnessCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerWitnessPayload>
+        }
+        createMany: {
+          args: Prisma.LedgerWitnessCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LedgerWitnessCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerWitnessPayload>[]
+        }
+        delete: {
+          args: Prisma.LedgerWitnessDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerWitnessPayload>
+        }
+        update: {
+          args: Prisma.LedgerWitnessUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerWitnessPayload>
+        }
+        deleteMany: {
+          args: Prisma.LedgerWitnessDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LedgerWitnessUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LedgerWitnessUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerWitnessPayload>[]
+        }
+        upsert: {
+          args: Prisma.LedgerWitnessUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerWitnessPayload>
+        }
+        aggregate: {
+          args: Prisma.LedgerWitnessAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLedgerWitness>
+        }
+        groupBy: {
+          args: Prisma.LedgerWitnessGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LedgerWitnessGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LedgerWitnessCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LedgerWitnessCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1868,6 +2168,71 @@ export const ElectionAuditAnchorScalarFieldEnum = {
 } as const
 
 export type ElectionAuditAnchorScalarFieldEnum = (typeof ElectionAuditAnchorScalarFieldEnum)[keyof typeof ElectionAuditAnchorScalarFieldEnum]
+
+
+export const LedgerDeploymentScalarFieldEnum = {
+  id: 'id',
+  chainId: 'chainId',
+  contractAddress: 'contractAddress',
+  codeHash: 'codeHash',
+  transactionHash: 'transactionHash',
+  createdAt: 'createdAt'
+} as const
+
+export type LedgerDeploymentScalarFieldEnum = (typeof LedgerDeploymentScalarFieldEnum)[keyof typeof LedgerDeploymentScalarFieldEnum]
+
+
+export const ElectionLedgerScalarFieldEnum = {
+  id: 'id',
+  electionId: 'electionId',
+  electionRef: 'electionRef',
+  chainId: 'chainId',
+  contractAddress: 'contractAddress',
+  encryptedSalt: 'encryptedSalt',
+  setupHash: 'setupHash',
+  voterRoot: 'voterRoot',
+  voterLeaves: 'voterLeaves',
+  eligibleCount: 'eligibleCount',
+  transactionHash: 'transactionHash',
+  blockNumber: 'blockNumber',
+  createdAt: 'createdAt'
+} as const
+
+export type ElectionLedgerScalarFieldEnum = (typeof ElectionLedgerScalarFieldEnum)[keyof typeof ElectionLedgerScalarFieldEnum]
+
+
+export const LedgerCheckpointScalarFieldEnum = {
+  id: 'id',
+  ledgerId: 'ledgerId',
+  index: 'index',
+  receiptRoot: 'receiptRoot',
+  ballotRoot: 'ballotRoot',
+  receiptLeaves: 'receiptLeaves',
+  ballotLeaves: 'ballotLeaves',
+  ballotCount: 'ballotCount',
+  previousHash: 'previousHash',
+  chainHash: 'chainHash',
+  finalized: 'finalized',
+  transactionHash: 'transactionHash',
+  blockNumber: 'blockNumber',
+  createdAt: 'createdAt'
+} as const
+
+export type LedgerCheckpointScalarFieldEnum = (typeof LedgerCheckpointScalarFieldEnum)[keyof typeof LedgerCheckpointScalarFieldEnum]
+
+
+export const LedgerWitnessScalarFieldEnum = {
+  id: 'id',
+  ledgerId: 'ledgerId',
+  walletAddress: 'walletAddress',
+  head: 'head',
+  signature: 'signature',
+  transactionHash: 'transactionHash',
+  blockNumber: 'blockNumber',
+  createdAt: 'createdAt'
+} as const
+
+export type LedgerWitnessScalarFieldEnum = (typeof LedgerWitnessScalarFieldEnum)[keyof typeof LedgerWitnessScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2285,6 +2650,10 @@ export type GlobalOmitConfig = {
   ruleVersion?: Prisma.RuleVersionOmit
   ruleExecution?: Prisma.RuleExecutionOmit
   electionAuditAnchor?: Prisma.ElectionAuditAnchorOmit
+  ledgerDeployment?: Prisma.LedgerDeploymentOmit
+  electionLedger?: Prisma.ElectionLedgerOmit
+  ledgerCheckpoint?: Prisma.LedgerCheckpointOmit
+  ledgerWitness?: Prisma.LedgerWitnessOmit
 }
 
 /* Types for Logging */

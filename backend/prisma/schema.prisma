@@ -111,6 +111,7 @@ model Election {
   ruleExecutions RuleExecution[]
   auditAnchors   ElectionAuditAnchor[]
   simulationSession ElectionSimulationSession?
+  merkleLedgers  ElectionLedger[]
   createdAt      DateTime            @default(now())
   updatedAt      DateTime            @updatedAt
 
@@ -314,4 +315,70 @@ model ElectionAuditAnchor {
 
   @@index([electionId, createdAt])
   @@index([status, updatedAt])
+}
+
+model LedgerDeployment {
+  id              String   @id @default(uuid()) @db.Uuid
+  chainId         BigInt
+  contractAddress String   @db.VarChar(42)
+  codeHash        String   @db.VarChar(66)
+  transactionHash String   @db.VarChar(66)
+  createdAt       DateTime @default(now())
+
+  @@index([chainId, createdAt])
+}
+
+model ElectionLedger {
+  id              String             @id @default(uuid()) @db.Uuid
+  electionId      String             @db.Uuid
+  election        Election           @relation(fields: [electionId], references: [id], onDelete: Cascade)
+  electionRef     String             @unique @db.VarChar(66)
+  chainId         BigInt
+  contractAddress String             @db.VarChar(42)
+  encryptedSalt   String             @db.Text
+  setupHash       String             @db.VarChar(66)
+  voterRoot       String             @db.VarChar(66)
+  voterLeaves     Json
+  eligibleCount   Int
+  transactionHash String             @db.VarChar(66)
+  blockNumber     Int
+  createdAt       DateTime           @default(now())
+  checkpoints     LedgerCheckpoint[]
+  witnesses       LedgerWitness[]
+
+  @@index([electionId, createdAt])
+}
+
+model LedgerCheckpoint {
+  id              String         @id @default(uuid()) @db.Uuid
+  ledgerId        String         @db.Uuid
+  ledger          ElectionLedger @relation(fields: [ledgerId], references: [id], onDelete: Cascade)
+  index           Int
+  receiptRoot     String         @db.VarChar(66)
+  ballotRoot      String         @db.VarChar(66)
+  receiptLeaves   Json
+  ballotLeaves    Json
+  ballotCount     Int
+  previousHash    String         @db.VarChar(66)
+  chainHash       String         @db.VarChar(66)
+  finalized       Boolean        @default(false)
+  transactionHash String         @db.VarChar(66)
+  blockNumber     Int
+  createdAt       DateTime       @default(now())
+
+  @@unique([ledgerId, index])
+}
+
+model LedgerWitness {
+  id              String         @id @default(uuid()) @db.Uuid
+  ledgerId        String         @db.Uuid
+  ledger          ElectionLedger @relation(fields: [ledgerId], references: [id], onDelete: Cascade)
+  walletAddress   String         @db.VarChar(42)
+  head            String         @db.VarChar(66)
+  signature       String         @db.VarChar(132)
+  transactionHash String         @db.VarChar(66)
+  blockNumber     Int
+  createdAt       DateTime       @default(now())
+
+  @@unique([ledgerId, walletAddress, head])
 }

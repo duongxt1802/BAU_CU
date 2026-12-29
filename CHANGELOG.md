@@ -1,3 +1,8 @@
+## [Unreleased] – Sổ cái Merkle trên blockchain
+- Thêm hợp đồng `ElectionMerkleLedger`: niêm phong cuộc bầu cử, chuỗi băm các mốc bỏ phiếu, chốt sổ, kiểm chứng Merkle và chữ ký chứng kiến ECDSA.
+- Thêm trang Blockchain cho quản trị viên và sinh viên, có kiểm tra toàn vẹn, mô phỏng can thiệp và tra cứu giao dịch.
+- Khôi phục dữ liệu demo giữ nguyên các bản ghi gốc.
+
 ## [Unreleased] – Biểu đồ thống kê kết quả chi tiết
 - Mục theo dõi cuộc bầu cử có thẻ chỉ số, xếp hạng ứng viên, cơ cấu phiếu, diễn biến theo thời gian và phân bổ phiếu hợp lệ / phiếu trắng / chưa tham gia.
 - Biểu đồ làm rõ chênh lệch giữa ứng viên dẫn đầu và hạng 2; có lọc loại/trạng thái/lớp, trạng thái tải, xuất CSV và ảnh PNG.

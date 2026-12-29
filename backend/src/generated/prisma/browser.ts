@@ -97,3 +97,23 @@ export type RuleExecution = Prisma.RuleExecutionModel
  * 
  */
 export type ElectionAuditAnchor = Prisma.ElectionAuditAnchorModel
+/**
+ * Model LedgerDeployment
+ * 
+ */
+export type LedgerDeployment = Prisma.LedgerDeploymentModel
+/**
+ * Model ElectionLedger
+ * 
+ */
+export type ElectionLedger = Prisma.ElectionLedgerModel
+/**
+ * Model LedgerCheckpoint
+ * 
+ */
+export type LedgerCheckpoint = Prisma.LedgerCheckpointModel
+/**
+ * Model LedgerWitness
+ * 
+ */
+export type LedgerWitness = Prisma.LedgerWitnessModel

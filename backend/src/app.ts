@@ -6,6 +6,7 @@ import studentRoutes from "./routes/student.routes.js";
 import classRoutes from "./routes/class.routes.js";
 import electionRoutes from "./routes/election.routes.js";
 import rulesRoutes from "./routes/rules.routes.js";
+import blockchainRoutes from "./routes/blockchain.routes.js";
 import { requestLogger } from "./middleware/request-logger.middleware.js";
 import { securityHeaders } from "./middleware/security-headers.middleware.js";
 import { errorHandler, notFound } from "./middleware/error.middleware.js";
@@ -38,6 +39,7 @@ app.use("/api/students", studentRoutes);
 app.use("/api/classes", classRoutes);
 app.use("/api/elections", electionRoutes);
 app.use("/api/rules", rulesRoutes);
+app.use("/api/blockchain", blockchainRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

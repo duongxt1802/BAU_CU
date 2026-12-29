@@ -66,7 +66,11 @@ export const ModelName = {
   ElectionRuleSet: 'ElectionRuleSet',
   RuleVersion: 'RuleVersion',
   RuleExecution: 'RuleExecution',
-  ElectionAuditAnchor: 'ElectionAuditAnchor'
+  ElectionAuditAnchor: 'ElectionAuditAnchor',
+  LedgerDeployment: 'LedgerDeployment',
+  ElectionLedger: 'ElectionLedger',
+  LedgerCheckpoint: 'LedgerCheckpoint',
+  LedgerWitness: 'LedgerWitness'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -298,6 +302,71 @@ export const ElectionAuditAnchorScalarFieldEnum = {
 } as const
 
 export type ElectionAuditAnchorScalarFieldEnum = (typeof ElectionAuditAnchorScalarFieldEnum)[keyof typeof ElectionAuditAnchorScalarFieldEnum]
+
+
+export const LedgerDeploymentScalarFieldEnum = {
+  id: 'id',
+  chainId: 'chainId',
+  contractAddress: 'contractAddress',
+  codeHash: 'codeHash',
+  transactionHash: 'transactionHash',
+  createdAt: 'createdAt'
+} as const
+
+export type LedgerDeploymentScalarFieldEnum = (typeof LedgerDeploymentScalarFieldEnum)[keyof typeof LedgerDeploymentScalarFieldEnum]
+
+
+export const ElectionLedgerScalarFieldEnum = {
+  id: 'id',
+  electionId: 'electionId',
+  electionRef: 'electionRef',
+  chainId: 'chainId',
+  contractAddress: 'contractAddress',
+  encryptedSalt: 'encryptedSalt',
+  setupHash: 'setupHash',
+  voterRoot: 'voterRoot',
+  voterLeaves: 'voterLeaves',
+  eligibleCount: 'eligibleCount',
+  transactionHash: 'transactionHash',
+  blockNumber: 'blockNumber',
+  createdAt: 'createdAt'
+} as const
+
+export type ElectionLedgerScalarFieldEnum = (typeof ElectionLedgerScalarFieldEnum)[keyof typeof ElectionLedgerScalarFieldEnum]
+
+
+export const LedgerCheckpointScalarFieldEnum = {
+  id: 'id',
+  ledgerId: 'ledgerId',
+  index: 'index',
+  receiptRoot: 'receiptRoot',
+  ballotRoot: 'ballotRoot',
+  receiptLeaves: 'receiptLeaves',
+  ballotLeaves: 'ballotLeaves',
+  ballotCount: 'ballotCount',
+  previousHash: 'previousHash',
+  chainHash: 'chainHash',
+  finalized: 'finalized',
+  transactionHash: 'transactionHash',
+  blockNumber: 'blockNumber',
+  createdAt: 'createdAt'
+} as const
+
+export type LedgerCheckpointScalarFieldEnum = (typeof LedgerCheckpointScalarFieldEnum)[keyof typeof LedgerCheckpointScalarFieldEnum]
+
+
+export const LedgerWitnessScalarFieldEnum = {
+  id: 'id',
+  ledgerId: 'ledgerId',
+  walletAddress: 'walletAddress',
+  head: 'head',
+  signature: 'signature',
+  transactionHash: 'transactionHash',
+  blockNumber: 'blockNumber',
+  createdAt: 'createdAt'
+} as const
+
+export type LedgerWitnessScalarFieldEnum = (typeof LedgerWitnessScalarFieldEnum)[keyof typeof LedgerWitnessScalarFieldEnum]
 
 
 export const SortOrder = {

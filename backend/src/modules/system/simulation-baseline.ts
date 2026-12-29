@@ -80,19 +80,40 @@ async function restoreDemoElectionVotes(electionId: string, title: string) {
   const voterIds = plan.voterCodes.map(code => studentByCode.get(code)).filter((id): id is string => Boolean(id));
 
   await prisma.$transaction(async tx => {
-    await tx.ballot.deleteMany({ where: { electionId } });
-    await tx.voteParticipation.deleteMany({ where: { electionId } });
-    if (voterIds.length > 0) {
-      await tx.voteParticipation.createMany({
-        data: voterIds.map(studentId => ({ electionId, studentId }))
-      });
-      await tx.ballot.createMany({
-        data: voterIds.map((_, index) => ({
-          electionId,
-          candidateId: candidates[index % candidates.length].id
-        }))
-      });
+    await tx.$queryRaw`SELECT "id" FROM "Election" WHERE "id" = ${electionId}::uuid FOR UPDATE`;
+    // Keep the oldest matching rows so receipts sealed on the ledger survive a reset.
+    const orderBy = [{ createdAt: "asc" as const }, { id: "asc" as const }];
+    const participations = await tx.voteParticipation.findMany({ where: { electionId }, orderBy, select: { id: true, studentId: true } });
+    const ballots = await tx.ballot.findMany({ where: { electionId }, orderBy, select: { id: true, candidateId: true } });
+
+    const missingVoters = new Set(voterIds);
+    const keptParticipations: string[] = [];
+    for (const item of participations) {
+      if (item.studentId && missingVoters.delete(item.studentId)) keptParticipations.push(item.id);
     }
+
+    const quota = new Map<string, number>();
+    voterIds.forEach((_, index) => {
+      const candidateId = candidates[index % candidates.length].id;
+      quota.set(candidateId, (quota.get(candidateId) ?? 0) + 1);
+    });
+    const keptBallots: string[] = [];
+    for (const item of ballots) {
+      const remaining = item.candidateId ? quota.get(item.candidateId) ?? 0 : 0;
+      if (item.candidateId && remaining > 0) {
+        quota.set(item.candidateId, remaining - 1);
+        keptBallots.push(item.id);
+      }
+    }
+    const newBallots = [...quota].flatMap(([candidateId, count]) =>
+      Array.from({ length: count }, () => ({ electionId, candidateId })));
+
+    await tx.ballot.deleteMany({ where: { electionId, id: { notIn: keptBallots } } });
+    await tx.voteParticipation.deleteMany({ where: { electionId, id: { notIn: keptParticipations } } });
+    if (missingVoters.size > 0) {
+      await tx.voteParticipation.createMany({ data: [...missingVoters].map(studentId => ({ electionId, studentId })) });
+    }
+    if (newBallots.length > 0) await tx.ballot.createMany({ data: newBallots });
     await tx.electionSimulationSession.deleteMany({ where: { electionId } });
   });
 

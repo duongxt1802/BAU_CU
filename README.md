@@ -2,6 +2,136 @@
 
 Hệ thống hỗ trợ tổ chức bầu cử điện tử trong môi trường trường học, gồm hai vai trò **Quản trị viên (Admin)** và **Sinh viên (Student)**. Quản trị viên quản lý cuộc bầu cử, ứng viên, sinh viên và quyền tham gia; sinh viên xem các cuộc bầu cử đủ điều kiện và thực hiện bỏ phiếu.
 
+## Hướng dẫn chạy nhanh trên máy mới
+
+Hướng dẫn dùng PowerShell trên Windows. Mỗi cửa sổ đều bắt đầu từ thư mục gốc của dự án.
+
+### Bước 1. Chuẩn bị và tải mã nguồn
+
+Cài sẵn:
+- **Node.js 22** (từ 22.13 trở lên) hoặc **Node.js 24**. Node 20 không chạy được Hardhat 3.
+- **Git**, cần cả để tải một thư viện của Hardhat.
+- **Docker Desktop**, và mở sẵn chương trình này.
+
+```powershell
+git clone https://github.com/duongxt1802/BAU_CU.git
+cd BAU_CU
+Copy-Item .env.example .env
+Copy-Item backend/.env.example backend/.env
+```
+
+Nếu chép thư mục từ máy cũ kèm hai tệp `.env` và `backend/.env` thì bỏ qua bước 2 và 4. Có thể bỏ các thư mục `node_modules`. Chỉ chuyển tệp `.env` qua kênh riêng.
+
+### Bước 2. Khởi động cơ sở dữ liệu
+
+Mở tệp `.env` ở thư mục gốc và thay `POSTGRES_PASSWORD` bằng mật khẩu riêng, nên chỉ gồm chữ và số. Sau đó chạy:
+
+```powershell
+docker compose up -d postgres
+docker compose ps
+```
+
+Chờ trạng thái là `healthy`.
+
+### Bước 3. Chạy blockchain cục bộ
+
+**Cửa sổ 1**, để mở suốt quá trình sử dụng:
+
+```powershell
+npm install
+npm run node:local
+```
+
+**Cửa sổ 2**, chạy ngay sau khi Hardhat khởi động:
+
+```powershell
+npm run deploy:audit-registry:localhost
+```
+
+### Bước 4. Cấu hình `backend/.env`
+
+Tạo chuỗi ngẫu nhiên bằng lệnh sau. Chạy hai lần để có hai chuỗi khác nhau.
+
+```powershell
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+Sửa các dòng trong `backend/.env`:
+- `DATABASE_URL=postgresql://evoting_user:MAT_KHAU@localhost:5434/evoting_db?schema=public`, thay `MAT_KHAU` bằng mật khẩu ở bước 2.
+- `JWT_SECRET`: chuỗi ngẫu nhiên thứ nhất.
+- `ADMIN_PASSWORD`: mật khẩu ít nhất 12 ký tự. Muốn dùng nút đăng nhập nhanh **Quản trị viên** thì đặt trùng với giá trị nút đó điền sẵn trong `frontend/src/App.tsx`.
+
+Thay phần cấu hình blockchain bằng nội dung sau:
+
+```env
+AUDIT_RPC_URL=http://127.0.0.1:8545
+AUDIT_CHAIN_ID=31337
+AUDIT_CONTRACT_ADDRESS=0x5FbDB2315678afecb367f032d93F642f64180aa3
+AUDIT_CONTRACT_CODE_HASH=0x5112fec7ab6e3e36e0146762295c7b34c3018fa656e120fc90d6a740f62712a2
+AUDIT_PUBLISHER_PRIVATE_KEY=<Private Key của Account #0 do Hardhat in ra ở cửa sổ 1>
+AUDIT_ENCRYPTION_KEY=<chuỗi ngẫu nhiên thứ hai>
+AUDIT_CONFIRMATIONS=1
+```
+
+Đối chiếu `contractAddress` và `runtimeCodeHash` do lệnh ở bước 3 in ra. Nếu khác thì dùng giá trị vừa in. Khóa của Hardhat chỉ dùng để thử nghiệm trên máy. Giữ `NODE_ENV=development` để dùng được chức năng giả lập.
+
+### Bước 5. Chạy backend
+
+Ở **cửa sổ 2**:
+
+```powershell
+cd backend
+npm install
+npm run prisma:generate
+npm run db:deploy
+npm run db:seed
+npm run db:seed-demo
+npm run dev
+```
+
+`db:seed` tạo tài khoản quản trị. `db:seed-demo` tạo 100 sinh viên và các cuộc bầu cử mẫu. Các cuộc đang mở sẽ tự đóng sau 7 ngày.
+
+### Bước 6. Chạy giao diện
+
+**Cửa sổ 3:**
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Mở http://localhost:5173 và đăng nhập bằng nút **Quản trị viên** hoặc **Sinh viên SV001**.
+
+### Dùng thử sổ cái blockchain
+
+1. Đăng nhập quản trị viên, mở mục **Blockchain**, chọn một cuộc bầu cử đang mở và bấm **Niêm phong lên blockchain**.
+2. Chạy giả lập bỏ phiếu cho cuộc đó trong **Báo cáo & thống kê**. Quay lại trang Blockchain, bấm **Làm mới** rồi **Ghi mốc mới**.
+3. Bấm **Mô phỏng sửa một lá phiếu** để xem cách phát hiện can thiệp. Dữ liệu thật không bị thay đổi.
+4. Bấm **Ký xác nhận** để ghi chữ ký chứng kiến. Khóa ký được tạo tự động trên trình duyệt.
+5. Đăng nhập sinh viên thuộc cuộc bầu cử đó để kiểm chứng quyền bầu cử và biên nhận.
+
+### Những lần chạy sau
+
+Không cần cài lại thư viện hay tạo lại dữ liệu:
+
+```powershell
+docker compose up -d postgres
+npm run node:local                          # cửa sổ 1
+npm run deploy:audit-registry:localhost     # cửa sổ 2
+cd backend; npm run dev                     # cửa sổ 2
+cd frontend; npm run dev                    # cửa sổ 3
+```
+
+### Lỗi thường gặp
+
+- **PowerShell chặn `npm`:** dùng `npm.cmd` thay cho `npm`.
+- **Lỗi P1000:** mật khẩu trong `DATABASE_URL` không khớp với tệp `.env` gốc.
+- **Trang Blockchain báo chưa kết nối:** kiểm tra Hardhat còn chạy, đã triển khai hợp đồng kiểm toán và `backend/.env` có đủ các biến `AUDIT_*`.
+- **Địa chỉ hợp đồng khác `0x5FbD...`:** dừng Hardhat, khởi động lại và triển khai hợp đồng kiểm toán trước tiên.
+- **Giao diện chạy ở cổng 5174:** cổng 5173 đang bị chiếm. Tắt tiến trình cũ rồi chạy lại.
+- **Sổ cái báo sai lệch sau khi khôi phục dữ liệu giả lập:** các phiếu đã ghi sổ bị xóa. Bấm **Mở sổ cái mới (thử nghiệm)**.
+
 ## 1. Công nghệ sử dụng
 
 - **Frontend:** React 19, TypeScript, Vite.
@@ -9,6 +139,7 @@ Hệ thống hỗ trợ tổ chức bầu cử điện tử trong môi trường
 - **ORM:** Prisma 7.
 - **Cơ sở dữ liệu:** PostgreSQL.
 - **Xác thực:** JSON Web Token (JWT), mật khẩu được băm bằng bcryptjs.
+- **Blockchain:** Solidity, Hardhat 3, ethers.js, cây Merkle, chuỗi băm Keccak-256 và chữ ký ECDSA.
 - **Triển khai môi trường phát triển:** Docker (PostgreSQL).
 
 ## 2. Chức năng chính
@@ -20,6 +151,7 @@ Hệ thống hỗ trợ tổ chức bầu cử điện tử trong môi trường
 - Tạo và quản lý tài khoản sinh viên.
 - Cấp quyền tham gia bầu cử cho sinh viên.
 - Xem kết quả tổng hợp sau khi cuộc bầu cử đóng.
+- Niêm phong cuộc bầu cử và ghi các mốc bỏ phiếu lên sổ cái blockchain.
 
 ### Sinh viên
 - Đăng nhập bằng mã sinh viên và mật khẩu.
@@ -27,6 +159,7 @@ Hệ thống hỗ trợ tổ chức bầu cử điện tử trong môi trường
 - Xem danh sách ứng viên và thông tin giới thiệu.
 - Bỏ phiếu trong thời gian cuộc bầu cử mở.
 - Xem trạng thái đã bỏ phiếu/chưa bỏ phiếu.
+- Kiểm chứng quyền bầu cử và biên nhận bằng bằng chứng Merkle trên blockchain.
 
 ## 3. Nguyên tắc dữ liệu bỏ phiếu
 
@@ -47,22 +180,28 @@ E-Voting/
 │   ├── prisma/
 │   │   ├── migrations/
 │   │   ├── schema.prisma
-│   │   └── seed.ts
+│   │   ├── seed.ts
+│   │   └── seed-demo.ts
 │   └── src/
 │       ├── config/
 │       ├── middleware/
+│       ├── modules/
 │       ├── routes/
 │       └── server.ts
+├── contracts/
 ├── frontend/
 │   └── src/
+│       ├── components/
 │       ├── App.tsx
 │       └── App.css
+├── scripts/
+├── test/
 └── README.md
 ```
 
 ## 5. Yêu cầu môi trường
 
-- Node.js và npm tương thích với phiên bản dependencies trong từng package.
+- Node.js 22 (từ 22.13) hoặc 24, kèm npm.
 - Docker Desktop đang chạy (nếu dùng PostgreSQL bằng Docker).
 - PostgreSQL 16 hoặc phiên bản tương thích.
 - Git để lấy mã nguồn.
@@ -202,6 +341,17 @@ Dự án có contract `ElectionAuditRegistry` để neo commitment kiểm toán.
 - Trước khi sử dụng, repository owner phải cấu hình `SEPOLIA_RPC_URL`, `SEPOLIA_PRIVATE_KEY` trong Environment secrets và bật required reviewers nếu cần phê duyệt thủ công.
 - Không đưa private key, RPC URL có token hoặc secret thật vào README, source code, artifact hay log.
 - CI chỉ xác minh cổng triển khai và chạy Hardhat local; không có nghĩa contract đã được deploy lên Sepolia.
+
+### Sổ cái Merkle (trang Blockchain)
+
+Contract `contracts/ElectionMerkleLedger.sol` lưu gốc Merkle của danh sách cử tri, biên nhận và phiếu ẩn danh theo một chuỗi băm chỉ ghi thêm. Hợp đồng tự kiểm chứng bằng chứng Merkle và chữ ký ECDSA của người chứng kiến. Trên chuỗi chỉ có mã băm và số lượng tổng hợp.
+
+- Dùng chung cấu hình `AUDIT_*`. Chạy `npm run db:deploy` trong `backend` để thêm bảng mới.
+- Trên Hardhat cục bộ (chain 31337), sau khi đã triển khai Audit Registry, Backend tự triển khai sổ cái ở lần niêm phong đầu tiên. Khởi động lại nút Hardhat sẽ làm mất dữ liệu trên chuỗi và cần niêm phong lại.
+- Trên mạng khác, chạy `npm run deploy:merkle-ledger` bằng đúng ví `AUDIT_PUBLISHER_PRIVATE_KEY` rồi đặt `LEDGER_CONTRACT_ADDRESS`.
+- Nếu sửa contract, cần cập nhật `backend/src/modules/blockchain/ledger-artifact.ts`.
+- API: `/api/blockchain/network`, `/transactions/:hash`, `/elections`, `/elections/:id` và các POST `seal`, `checkpoints`, `tamper-demo`, `witnesses`.
+- Kiểm thử tích hợp: đặt `EVOTING_LEDGER_INTEGRATION=1` rồi chạy `npx tsx --test tests/merkle-ledger.integration.test.ts` trong `backend`.
 
 ## 13. Lưu ý an toàn
 

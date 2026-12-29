@@ -288,6 +288,7 @@ export type ElectionWhereInput = {
   ruleExecutions?: Prisma.RuleExecutionListRelationFilter
   auditAnchors?: Prisma.ElectionAuditAnchorListRelationFilter
   simulationSession?: Prisma.XOR<Prisma.ElectionSimulationSessionNullableScalarRelationFilter, Prisma.ElectionSimulationSessionWhereInput> | null
+  merkleLedgers?: Prisma.ElectionLedgerListRelationFilter
 }
 
 export type ElectionOrderByWithRelationInput = {
@@ -312,6 +313,7 @@ export type ElectionOrderByWithRelationInput = {
   ruleExecutions?: Prisma.RuleExecutionOrderByRelationAggregateInput
   auditAnchors?: Prisma.ElectionAuditAnchorOrderByRelationAggregateInput
   simulationSession?: Prisma.ElectionSimulationSessionOrderByWithRelationInput
+  merkleLedgers?: Prisma.ElectionLedgerOrderByRelationAggregateInput
 }
 
 export type ElectionWhereUniqueInput = Prisma.AtLeast<{
@@ -339,6 +341,7 @@ export type ElectionWhereUniqueInput = Prisma.AtLeast<{
   ruleExecutions?: Prisma.RuleExecutionListRelationFilter
   auditAnchors?: Prisma.ElectionAuditAnchorListRelationFilter
   simulationSession?: Prisma.XOR<Prisma.ElectionSimulationSessionNullableScalarRelationFilter, Prisma.ElectionSimulationSessionWhereInput> | null
+  merkleLedgers?: Prisma.ElectionLedgerListRelationFilter
 }, "id">
 
 export type ElectionOrderByWithAggregationInput = {
@@ -403,6 +406,7 @@ export type ElectionCreateInput = {
   ruleExecutions?: Prisma.RuleExecutionCreateNestedManyWithoutElectionInput
   auditAnchors?: Prisma.ElectionAuditAnchorCreateNestedManyWithoutElectionInput
   simulationSession?: Prisma.ElectionSimulationSessionCreateNestedOneWithoutElectionInput
+  merkleLedgers?: Prisma.ElectionLedgerCreateNestedManyWithoutElectionInput
 }
 
 export type ElectionUncheckedCreateInput = {
@@ -427,6 +431,7 @@ export type ElectionUncheckedCreateInput = {
   ruleExecutions?: Prisma.RuleExecutionUncheckedCreateNestedManyWithoutElectionInput
   auditAnchors?: Prisma.ElectionAuditAnchorUncheckedCreateNestedManyWithoutElectionInput
   simulationSession?: Prisma.ElectionSimulationSessionUncheckedCreateNestedOneWithoutElectionInput
+  merkleLedgers?: Prisma.ElectionLedgerUncheckedCreateNestedManyWithoutElectionInput
 }
 
 export type ElectionUpdateInput = {
@@ -451,6 +456,7 @@ export type ElectionUpdateInput = {
   ruleExecutions?: Prisma.RuleExecutionUpdateManyWithoutElectionNestedInput
   auditAnchors?: Prisma.ElectionAuditAnchorUpdateManyWithoutElectionNestedInput
   simulationSession?: Prisma.ElectionSimulationSessionUpdateOneWithoutElectionNestedInput
+  merkleLedgers?: Prisma.ElectionLedgerUpdateManyWithoutElectionNestedInput
 }
 
 export type ElectionUncheckedUpdateInput = {
@@ -475,6 +481,7 @@ export type ElectionUncheckedUpdateInput = {
   ruleExecutions?: Prisma.RuleExecutionUncheckedUpdateManyWithoutElectionNestedInput
   auditAnchors?: Prisma.ElectionAuditAnchorUncheckedUpdateManyWithoutElectionNestedInput
   simulationSession?: Prisma.ElectionSimulationSessionUncheckedUpdateOneWithoutElectionNestedInput
+  merkleLedgers?: Prisma.ElectionLedgerUncheckedUpdateManyWithoutElectionNestedInput
 }
 
 export type ElectionCreateManyInput = {
@@ -718,6 +725,20 @@ export type ElectionUpdateOneRequiredWithoutAuditAnchorsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ElectionUpdateToOneWithWhereWithoutAuditAnchorsInput, Prisma.ElectionUpdateWithoutAuditAnchorsInput>, Prisma.ElectionUncheckedUpdateWithoutAuditAnchorsInput>
 }
 
+export type ElectionCreateNestedOneWithoutMerkleLedgersInput = {
+  create?: Prisma.XOR<Prisma.ElectionCreateWithoutMerkleLedgersInput, Prisma.ElectionUncheckedCreateWithoutMerkleLedgersInput>
+  connectOrCreate?: Prisma.ElectionCreateOrConnectWithoutMerkleLedgersInput
+  connect?: Prisma.ElectionWhereUniqueInput
+}
+
+export type ElectionUpdateOneRequiredWithoutMerkleLedgersNestedInput = {
+  create?: Prisma.XOR<Prisma.ElectionCreateWithoutMerkleLedgersInput, Prisma.ElectionUncheckedCreateWithoutMerkleLedgersInput>
+  connectOrCreate?: Prisma.ElectionCreateOrConnectWithoutMerkleLedgersInput
+  upsert?: Prisma.ElectionUpsertWithoutMerkleLedgersInput
+  connect?: Prisma.ElectionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ElectionUpdateToOneWithWhereWithoutMerkleLedgersInput, Prisma.ElectionUpdateWithoutMerkleLedgersInput>, Prisma.ElectionUncheckedUpdateWithoutMerkleLedgersInput>
+}
+
 export type ElectionCreateWithoutCandidatesInput = {
   id?: string
   title: string
@@ -739,6 +760,7 @@ export type ElectionCreateWithoutCandidatesInput = {
   ruleExecutions?: Prisma.RuleExecutionCreateNestedManyWithoutElectionInput
   auditAnchors?: Prisma.ElectionAuditAnchorCreateNestedManyWithoutElectionInput
   simulationSession?: Prisma.ElectionSimulationSessionCreateNestedOneWithoutElectionInput
+  merkleLedgers?: Prisma.ElectionLedgerCreateNestedManyWithoutElectionInput
 }
 
 export type ElectionUncheckedCreateWithoutCandidatesInput = {
@@ -762,6 +784,7 @@ export type ElectionUncheckedCreateWithoutCandidatesInput = {
   ruleExecutions?: Prisma.RuleExecutionUncheckedCreateNestedManyWithoutElectionInput
   auditAnchors?: Prisma.ElectionAuditAnchorUncheckedCreateNestedManyWithoutElectionInput
   simulationSession?: Prisma.ElectionSimulationSessionUncheckedCreateNestedOneWithoutElectionInput
+  merkleLedgers?: Prisma.ElectionLedgerUncheckedCreateNestedManyWithoutElectionInput
 }
 
 export type ElectionCreateOrConnectWithoutCandidatesInput = {
@@ -801,6 +824,7 @@ export type ElectionUpdateWithoutCandidatesInput = {
   ruleExecutions?: Prisma.RuleExecutionUpdateManyWithoutElectionNestedInput
   auditAnchors?: Prisma.ElectionAuditAnchorUpdateManyWithoutElectionNestedInput
   simulationSession?: Prisma.ElectionSimulationSessionUpdateOneWithoutElectionNestedInput
+  merkleLedgers?: Prisma.ElectionLedgerUpdateManyWithoutElectionNestedInput
 }
 
 export type ElectionUncheckedUpdateWithoutCandidatesInput = {
@@ -824,6 +848,7 @@ export type ElectionUncheckedUpdateWithoutCandidatesInput = {
   ruleExecutions?: Prisma.RuleExecutionUncheckedUpdateManyWithoutElectionNestedInput
   auditAnchors?: Prisma.ElectionAuditAnchorUncheckedUpdateManyWithoutElectionNestedInput
   simulationSession?: Prisma.ElectionSimulationSessionUncheckedUpdateOneWithoutElectionNestedInput
+  merkleLedgers?: Prisma.ElectionLedgerUncheckedUpdateManyWithoutElectionNestedInput
 }
 
 export type ElectionCreateWithoutEligibilitiesInput = {
@@ -847,6 +872,7 @@ export type ElectionCreateWithoutEligibilitiesInput = {
   ruleExecutions?: Prisma.RuleExecutionCreateNestedManyWithoutElectionInput
   auditAnchors?: Prisma.ElectionAuditAnchorCreateNestedManyWithoutElectionInput
   simulationSession?: Prisma.ElectionSimulationSessionCreateNestedOneWithoutElectionInput
+  merkleLedgers?: Prisma.ElectionLedgerCreateNestedManyWithoutElectionInput
 }
 
 export type ElectionUncheckedCreateWithoutEligibilitiesInput = {
@@ -870,6 +896,7 @@ export type ElectionUncheckedCreateWithoutEligibilitiesInput = {
   ruleExecutions?: Prisma.RuleExecutionUncheckedCreateNestedManyWithoutElectionInput
   auditAnchors?: Prisma.ElectionAuditAnchorUncheckedCreateNestedManyWithoutElectionInput
   simulationSession?: Prisma.ElectionSimulationSessionUncheckedCreateNestedOneWithoutElectionInput
+  merkleLedgers?: Prisma.ElectionLedgerUncheckedCreateNestedManyWithoutElectionInput
 }
 
 export type ElectionCreateOrConnectWithoutEligibilitiesInput = {
@@ -909,6 +936,7 @@ export type ElectionUpdateWithoutEligibilitiesInput = {
   ruleExecutions?: Prisma.RuleExecutionUpdateManyWithoutElectionNestedInput
   auditAnchors?: Prisma.ElectionAuditAnchorUpdateManyWithoutElectionNestedInput
   simulationSession?: Prisma.ElectionSimulationSessionUpdateOneWithoutElectionNestedInput
+  merkleLedgers?: Prisma.ElectionLedgerUpdateManyWithoutElectionNestedInput
 }
 
 export type ElectionUncheckedUpdateWithoutEligibilitiesInput = {
@@ -932,6 +960,7 @@ export type ElectionUncheckedUpdateWithoutEligibilitiesInput = {
   ruleExecutions?: Prisma.RuleExecutionUncheckedUpdateManyWithoutElectionNestedInput
   auditAnchors?: Prisma.ElectionAuditAnchorUncheckedUpdateManyWithoutElectionNestedInput
   simulationSession?: Prisma.ElectionSimulationSessionUncheckedUpdateOneWithoutElectionNestedInput
+  merkleLedgers?: Prisma.ElectionLedgerUncheckedUpdateManyWithoutElectionNestedInput
 }
 
 export type ElectionCreateWithoutParticipationsInput = {
@@ -955,6 +984,7 @@ export type ElectionCreateWithoutParticipationsInput = {
   ruleExecutions?: Prisma.RuleExecutionCreateNestedManyWithoutElectionInput
   auditAnchors?: Prisma.ElectionAuditAnchorCreateNestedManyWithoutElectionInput
   simulationSession?: Prisma.ElectionSimulationSessionCreateNestedOneWithoutElectionInput
+  merkleLedgers?: Prisma.ElectionLedgerCreateNestedManyWithoutElectionInput
 }
 
 export type ElectionUncheckedCreateWithoutParticipationsInput = {
@@ -978,6 +1008,7 @@ export type ElectionUncheckedCreateWithoutParticipationsInput = {
   ruleExecutions?: Prisma.RuleExecutionUncheckedCreateNestedManyWithoutElectionInput
   auditAnchors?: Prisma.ElectionAuditAnchorUncheckedCreateNestedManyWithoutElectionInput
   simulationSession?: Prisma.ElectionSimulationSessionUncheckedCreateNestedOneWithoutElectionInput
+  merkleLedgers?: Prisma.ElectionLedgerUncheckedCreateNestedManyWithoutElectionInput
 }
 
 export type ElectionCreateOrConnectWithoutParticipationsInput = {
@@ -1017,6 +1048,7 @@ export type ElectionUpdateWithoutParticipationsInput = {
   ruleExecutions?: Prisma.RuleExecutionUpdateManyWithoutElectionNestedInput
   auditAnchors?: Prisma.ElectionAuditAnchorUpdateManyWithoutElectionNestedInput
   simulationSession?: Prisma.ElectionSimulationSessionUpdateOneWithoutElectionNestedInput
+  merkleLedgers?: Prisma.ElectionLedgerUpdateManyWithoutElectionNestedInput
 }
 
 export type ElectionUncheckedUpdateWithoutParticipationsInput = {
@@ -1040,6 +1072,7 @@ export type ElectionUncheckedUpdateWithoutParticipationsInput = {
   ruleExecutions?: Prisma.RuleExecutionUncheckedUpdateManyWithoutElectionNestedInput
   auditAnchors?: Prisma.ElectionAuditAnchorUncheckedUpdateManyWithoutElectionNestedInput
   simulationSession?: Prisma.ElectionSimulationSessionUncheckedUpdateOneWithoutElectionNestedInput
+  merkleLedgers?: Prisma.ElectionLedgerUncheckedUpdateManyWithoutElectionNestedInput
 }
 
 export type ElectionCreateWithoutBallotsInput = {
@@ -1063,6 +1096,7 @@ export type ElectionCreateWithoutBallotsInput = {
   ruleExecutions?: Prisma.RuleExecutionCreateNestedManyWithoutElectionInput
   auditAnchors?: Prisma.ElectionAuditAnchorCreateNestedManyWithoutElectionInput
   simulationSession?: Prisma.ElectionSimulationSessionCreateNestedOneWithoutElectionInput
+  merkleLedgers?: Prisma.ElectionLedgerCreateNestedManyWithoutElectionInput
 }
 
 export type ElectionUncheckedCreateWithoutBallotsInput = {
@@ -1086,6 +1120,7 @@ export type ElectionUncheckedCreateWithoutBallotsInput = {
   ruleExecutions?: Prisma.RuleExecutionUncheckedCreateNestedManyWithoutElectionInput
   auditAnchors?: Prisma.ElectionAuditAnchorUncheckedCreateNestedManyWithoutElectionInput
   simulationSession?: Prisma.ElectionSimulationSessionUncheckedCreateNestedOneWithoutElectionInput
+  merkleLedgers?: Prisma.ElectionLedgerUncheckedCreateNestedManyWithoutElectionInput
 }
 
 export type ElectionCreateOrConnectWithoutBallotsInput = {
@@ -1125,6 +1160,7 @@ export type ElectionUpdateWithoutBallotsInput = {
   ruleExecutions?: Prisma.RuleExecutionUpdateManyWithoutElectionNestedInput
   auditAnchors?: Prisma.ElectionAuditAnchorUpdateManyWithoutElectionNestedInput
   simulationSession?: Prisma.ElectionSimulationSessionUpdateOneWithoutElectionNestedInput
+  merkleLedgers?: Prisma.ElectionLedgerUpdateManyWithoutElectionNestedInput
 }
 
 export type ElectionUncheckedUpdateWithoutBallotsInput = {
@@ -1148,6 +1184,7 @@ export type ElectionUncheckedUpdateWithoutBallotsInput = {
   ruleExecutions?: Prisma.RuleExecutionUncheckedUpdateManyWithoutElectionNestedInput
   auditAnchors?: Prisma.ElectionAuditAnchorUncheckedUpdateManyWithoutElectionNestedInput
   simulationSession?: Prisma.ElectionSimulationSessionUncheckedUpdateOneWithoutElectionNestedInput
+  merkleLedgers?: Prisma.ElectionLedgerUncheckedUpdateManyWithoutElectionNestedInput
 }
 
 export type ElectionCreateWithoutSimulationSessionInput = {
@@ -1171,6 +1208,7 @@ export type ElectionCreateWithoutSimulationSessionInput = {
   ruleSet?: Prisma.ElectionRuleSetCreateNestedOneWithoutElectionInput
   ruleExecutions?: Prisma.RuleExecutionCreateNestedManyWithoutElectionInput
   auditAnchors?: Prisma.ElectionAuditAnchorCreateNestedManyWithoutElectionInput
+  merkleLedgers?: Prisma.ElectionLedgerCreateNestedManyWithoutElectionInput
 }
 
 export type ElectionUncheckedCreateWithoutSimulationSessionInput = {
@@ -1194,6 +1232,7 @@ export type ElectionUncheckedCreateWithoutSimulationSessionInput = {
   ruleSet?: Prisma.ElectionRuleSetUncheckedCreateNestedOneWithoutElectionInput
   ruleExecutions?: Prisma.RuleExecutionUncheckedCreateNestedManyWithoutElectionInput
   auditAnchors?: Prisma.ElectionAuditAnchorUncheckedCreateNestedManyWithoutElectionInput
+  merkleLedgers?: Prisma.ElectionLedgerUncheckedCreateNestedManyWithoutElectionInput
 }
 
 export type ElectionCreateOrConnectWithoutSimulationSessionInput = {
@@ -1233,6 +1272,7 @@ export type ElectionUpdateWithoutSimulationSessionInput = {
   ruleSet?: Prisma.ElectionRuleSetUpdateOneWithoutElectionNestedInput
   ruleExecutions?: Prisma.RuleExecutionUpdateManyWithoutElectionNestedInput
   auditAnchors?: Prisma.ElectionAuditAnchorUpdateManyWithoutElectionNestedInput
+  merkleLedgers?: Prisma.ElectionLedgerUpdateManyWithoutElectionNestedInput
 }
 
 export type ElectionUncheckedUpdateWithoutSimulationSessionInput = {
@@ -1256,6 +1296,7 @@ export type ElectionUncheckedUpdateWithoutSimulationSessionInput = {
   ruleSet?: Prisma.ElectionRuleSetUncheckedUpdateOneWithoutElectionNestedInput
   ruleExecutions?: Prisma.RuleExecutionUncheckedUpdateManyWithoutElectionNestedInput
   auditAnchors?: Prisma.ElectionAuditAnchorUncheckedUpdateManyWithoutElectionNestedInput
+  merkleLedgers?: Prisma.ElectionLedgerUncheckedUpdateManyWithoutElectionNestedInput
 }
 
 export type ElectionCreateWithoutRuleSetInput = {
@@ -1279,6 +1320,7 @@ export type ElectionCreateWithoutRuleSetInput = {
   ruleExecutions?: Prisma.RuleExecutionCreateNestedManyWithoutElectionInput
   auditAnchors?: Prisma.ElectionAuditAnchorCreateNestedManyWithoutElectionInput
   simulationSession?: Prisma.ElectionSimulationSessionCreateNestedOneWithoutElectionInput
+  merkleLedgers?: Prisma.ElectionLedgerCreateNestedManyWithoutElectionInput
 }
 
 export type ElectionUncheckedCreateWithoutRuleSetInput = {
@@ -1302,6 +1344,7 @@ export type ElectionUncheckedCreateWithoutRuleSetInput = {
   ruleExecutions?: Prisma.RuleExecutionUncheckedCreateNestedManyWithoutElectionInput
   auditAnchors?: Prisma.ElectionAuditAnchorUncheckedCreateNestedManyWithoutElectionInput
   simulationSession?: Prisma.ElectionSimulationSessionUncheckedCreateNestedOneWithoutElectionInput
+  merkleLedgers?: Prisma.ElectionLedgerUncheckedCreateNestedManyWithoutElectionInput
 }
 
 export type ElectionCreateOrConnectWithoutRuleSetInput = {
@@ -1341,6 +1384,7 @@ export type ElectionUpdateWithoutRuleSetInput = {
   ruleExecutions?: Prisma.RuleExecutionUpdateManyWithoutElectionNestedInput
   auditAnchors?: Prisma.ElectionAuditAnchorUpdateManyWithoutElectionNestedInput
   simulationSession?: Prisma.ElectionSimulationSessionUpdateOneWithoutElectionNestedInput
+  merkleLedgers?: Prisma.ElectionLedgerUpdateManyWithoutElectionNestedInput
 }
 
 export type ElectionUncheckedUpdateWithoutRuleSetInput = {
@@ -1364,6 +1408,7 @@ export type ElectionUncheckedUpdateWithoutRuleSetInput = {
   ruleExecutions?: Prisma.RuleExecutionUncheckedUpdateManyWithoutElectionNestedInput
   auditAnchors?: Prisma.ElectionAuditAnchorUncheckedUpdateManyWithoutElectionNestedInput
   simulationSession?: Prisma.ElectionSimulationSessionUncheckedUpdateOneWithoutElectionNestedInput
+  merkleLedgers?: Prisma.ElectionLedgerUncheckedUpdateManyWithoutElectionNestedInput
 }
 
 export type ElectionCreateWithoutRuleExecutionsInput = {
@@ -1387,6 +1432,7 @@ export type ElectionCreateWithoutRuleExecutionsInput = {
   ruleSet?: Prisma.ElectionRuleSetCreateNestedOneWithoutElectionInput
   auditAnchors?: Prisma.ElectionAuditAnchorCreateNestedManyWithoutElectionInput
   simulationSession?: Prisma.ElectionSimulationSessionCreateNestedOneWithoutElectionInput
+  merkleLedgers?: Prisma.ElectionLedgerCreateNestedManyWithoutElectionInput
 }
 
 export type ElectionUncheckedCreateWithoutRuleExecutionsInput = {
@@ -1410,6 +1456,7 @@ export type ElectionUncheckedCreateWithoutRuleExecutionsInput = {
   ruleSet?: Prisma.ElectionRuleSetUncheckedCreateNestedOneWithoutElectionInput
   auditAnchors?: Prisma.ElectionAuditAnchorUncheckedCreateNestedManyWithoutElectionInput
   simulationSession?: Prisma.ElectionSimulationSessionUncheckedCreateNestedOneWithoutElectionInput
+  merkleLedgers?: Prisma.ElectionLedgerUncheckedCreateNestedManyWithoutElectionInput
 }
 
 export type ElectionCreateOrConnectWithoutRuleExecutionsInput = {
@@ -1449,6 +1496,7 @@ export type ElectionUpdateWithoutRuleExecutionsInput = {
   ruleSet?: Prisma.ElectionRuleSetUpdateOneWithoutElectionNestedInput
   auditAnchors?: Prisma.ElectionAuditAnchorUpdateManyWithoutElectionNestedInput
   simulationSession?: Prisma.ElectionSimulationSessionUpdateOneWithoutElectionNestedInput
+  merkleLedgers?: Prisma.ElectionLedgerUpdateManyWithoutElectionNestedInput
 }
 
 export type ElectionUncheckedUpdateWithoutRuleExecutionsInput = {
@@ -1472,6 +1520,7 @@ export type ElectionUncheckedUpdateWithoutRuleExecutionsInput = {
   ruleSet?: Prisma.ElectionRuleSetUncheckedUpdateOneWithoutElectionNestedInput
   auditAnchors?: Prisma.ElectionAuditAnchorUncheckedUpdateManyWithoutElectionNestedInput
   simulationSession?: Prisma.ElectionSimulationSessionUncheckedUpdateOneWithoutElectionNestedInput
+  merkleLedgers?: Prisma.ElectionLedgerUncheckedUpdateManyWithoutElectionNestedInput
 }
 
 export type ElectionCreateWithoutAuditAnchorsInput = {
@@ -1495,6 +1544,7 @@ export type ElectionCreateWithoutAuditAnchorsInput = {
   ruleSet?: Prisma.ElectionRuleSetCreateNestedOneWithoutElectionInput
   ruleExecutions?: Prisma.RuleExecutionCreateNestedManyWithoutElectionInput
   simulationSession?: Prisma.ElectionSimulationSessionCreateNestedOneWithoutElectionInput
+  merkleLedgers?: Prisma.ElectionLedgerCreateNestedManyWithoutElectionInput
 }
 
 export type ElectionUncheckedCreateWithoutAuditAnchorsInput = {
@@ -1518,6 +1568,7 @@ export type ElectionUncheckedCreateWithoutAuditAnchorsInput = {
   ruleSet?: Prisma.ElectionRuleSetUncheckedCreateNestedOneWithoutElectionInput
   ruleExecutions?: Prisma.RuleExecutionUncheckedCreateNestedManyWithoutElectionInput
   simulationSession?: Prisma.ElectionSimulationSessionUncheckedCreateNestedOneWithoutElectionInput
+  merkleLedgers?: Prisma.ElectionLedgerUncheckedCreateNestedManyWithoutElectionInput
 }
 
 export type ElectionCreateOrConnectWithoutAuditAnchorsInput = {
@@ -1557,6 +1608,7 @@ export type ElectionUpdateWithoutAuditAnchorsInput = {
   ruleSet?: Prisma.ElectionRuleSetUpdateOneWithoutElectionNestedInput
   ruleExecutions?: Prisma.RuleExecutionUpdateManyWithoutElectionNestedInput
   simulationSession?: Prisma.ElectionSimulationSessionUpdateOneWithoutElectionNestedInput
+  merkleLedgers?: Prisma.ElectionLedgerUpdateManyWithoutElectionNestedInput
 }
 
 export type ElectionUncheckedUpdateWithoutAuditAnchorsInput = {
@@ -1580,6 +1632,119 @@ export type ElectionUncheckedUpdateWithoutAuditAnchorsInput = {
   ruleSet?: Prisma.ElectionRuleSetUncheckedUpdateOneWithoutElectionNestedInput
   ruleExecutions?: Prisma.RuleExecutionUncheckedUpdateManyWithoutElectionNestedInput
   simulationSession?: Prisma.ElectionSimulationSessionUncheckedUpdateOneWithoutElectionNestedInput
+  merkleLedgers?: Prisma.ElectionLedgerUncheckedUpdateManyWithoutElectionNestedInput
+}
+
+export type ElectionCreateWithoutMerkleLedgersInput = {
+  id?: string
+  title: string
+  description?: string | null
+  electionType?: $Enums.ElectionType
+  startAt: Date | string
+  endAt: Date | string
+  status?: $Enums.ElectionStatus
+  statusChangeSource?: string | null
+  statusChangedAt?: Date | string | null
+  eligibleVoterCountSnapshot?: number | null
+  createdById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  candidates?: Prisma.CandidateCreateNestedManyWithoutElectionInput
+  eligibilities?: Prisma.EligibilityCreateNestedManyWithoutElectionInput
+  participations?: Prisma.VoteParticipationCreateNestedManyWithoutElectionInput
+  ballots?: Prisma.BallotCreateNestedManyWithoutElectionInput
+  ruleSet?: Prisma.ElectionRuleSetCreateNestedOneWithoutElectionInput
+  ruleExecutions?: Prisma.RuleExecutionCreateNestedManyWithoutElectionInput
+  auditAnchors?: Prisma.ElectionAuditAnchorCreateNestedManyWithoutElectionInput
+  simulationSession?: Prisma.ElectionSimulationSessionCreateNestedOneWithoutElectionInput
+}
+
+export type ElectionUncheckedCreateWithoutMerkleLedgersInput = {
+  id?: string
+  title: string
+  description?: string | null
+  electionType?: $Enums.ElectionType
+  startAt: Date | string
+  endAt: Date | string
+  status?: $Enums.ElectionStatus
+  statusChangeSource?: string | null
+  statusChangedAt?: Date | string | null
+  eligibleVoterCountSnapshot?: number | null
+  createdById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  candidates?: Prisma.CandidateUncheckedCreateNestedManyWithoutElectionInput
+  eligibilities?: Prisma.EligibilityUncheckedCreateNestedManyWithoutElectionInput
+  participations?: Prisma.VoteParticipationUncheckedCreateNestedManyWithoutElectionInput
+  ballots?: Prisma.BallotUncheckedCreateNestedManyWithoutElectionInput
+  ruleSet?: Prisma.ElectionRuleSetUncheckedCreateNestedOneWithoutElectionInput
+  ruleExecutions?: Prisma.RuleExecutionUncheckedCreateNestedManyWithoutElectionInput
+  auditAnchors?: Prisma.ElectionAuditAnchorUncheckedCreateNestedManyWithoutElectionInput
+  simulationSession?: Prisma.ElectionSimulationSessionUncheckedCreateNestedOneWithoutElectionInput
+}
+
+export type ElectionCreateOrConnectWithoutMerkleLedgersInput = {
+  where: Prisma.ElectionWhereUniqueInput
+  create: Prisma.XOR<Prisma.ElectionCreateWithoutMerkleLedgersInput, Prisma.ElectionUncheckedCreateWithoutMerkleLedgersInput>
+}
+
+export type ElectionUpsertWithoutMerkleLedgersInput = {
+  update: Prisma.XOR<Prisma.ElectionUpdateWithoutMerkleLedgersInput, Prisma.ElectionUncheckedUpdateWithoutMerkleLedgersInput>
+  create: Prisma.XOR<Prisma.ElectionCreateWithoutMerkleLedgersInput, Prisma.ElectionUncheckedCreateWithoutMerkleLedgersInput>
+  where?: Prisma.ElectionWhereInput
+}
+
+export type ElectionUpdateToOneWithWhereWithoutMerkleLedgersInput = {
+  where?: Prisma.ElectionWhereInput
+  data: Prisma.XOR<Prisma.ElectionUpdateWithoutMerkleLedgersInput, Prisma.ElectionUncheckedUpdateWithoutMerkleLedgersInput>
+}
+
+export type ElectionUpdateWithoutMerkleLedgersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  electionType?: Prisma.EnumElectionTypeFieldUpdateOperationsInput | $Enums.ElectionType
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumElectionStatusFieldUpdateOperationsInput | $Enums.ElectionStatus
+  statusChangeSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eligibleVoterCountSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  candidates?: Prisma.CandidateUpdateManyWithoutElectionNestedInput
+  eligibilities?: Prisma.EligibilityUpdateManyWithoutElectionNestedInput
+  participations?: Prisma.VoteParticipationUpdateManyWithoutElectionNestedInput
+  ballots?: Prisma.BallotUpdateManyWithoutElectionNestedInput
+  ruleSet?: Prisma.ElectionRuleSetUpdateOneWithoutElectionNestedInput
+  ruleExecutions?: Prisma.RuleExecutionUpdateManyWithoutElectionNestedInput
+  auditAnchors?: Prisma.ElectionAuditAnchorUpdateManyWithoutElectionNestedInput
+  simulationSession?: Prisma.ElectionSimulationSessionUpdateOneWithoutElectionNestedInput
+}
+
+export type ElectionUncheckedUpdateWithoutMerkleLedgersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  electionType?: Prisma.EnumElectionTypeFieldUpdateOperationsInput | $Enums.ElectionType
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumElectionStatusFieldUpdateOperationsInput | $Enums.ElectionStatus
+  statusChangeSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eligibleVoterCountSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  candidates?: Prisma.CandidateUncheckedUpdateManyWithoutElectionNestedInput
+  eligibilities?: Prisma.EligibilityUncheckedUpdateManyWithoutElectionNestedInput
+  participations?: Prisma.VoteParticipationUncheckedUpdateManyWithoutElectionNestedInput
+  ballots?: Prisma.BallotUncheckedUpdateManyWithoutElectionNestedInput
+  ruleSet?: Prisma.ElectionRuleSetUncheckedUpdateOneWithoutElectionNestedInput
+  ruleExecutions?: Prisma.RuleExecutionUncheckedUpdateManyWithoutElectionNestedInput
+  auditAnchors?: Prisma.ElectionAuditAnchorUncheckedUpdateManyWithoutElectionNestedInput
+  simulationSession?: Prisma.ElectionSimulationSessionUncheckedUpdateOneWithoutElectionNestedInput
 }
 
 
@@ -1594,6 +1759,7 @@ export type ElectionCountOutputType = {
   ballots: number
   ruleExecutions: number
   auditAnchors: number
+  merkleLedgers: number
 }
 
 export type ElectionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1603,6 +1769,7 @@ export type ElectionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensio
   ballots?: boolean | ElectionCountOutputTypeCountBallotsArgs
   ruleExecutions?: boolean | ElectionCountOutputTypeCountRuleExecutionsArgs
   auditAnchors?: boolean | ElectionCountOutputTypeCountAuditAnchorsArgs
+  merkleLedgers?: boolean | ElectionCountOutputTypeCountMerkleLedgersArgs
 }
 
 /**
@@ -1657,6 +1824,13 @@ export type ElectionCountOutputTypeCountAuditAnchorsArgs<ExtArgs extends runtime
   where?: Prisma.ElectionAuditAnchorWhereInput
 }
 
+/**
+ * ElectionCountOutputType without action
+ */
+export type ElectionCountOutputTypeCountMerkleLedgersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ElectionLedgerWhereInput
+}
+
 
 export type ElectionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1680,6 +1854,7 @@ export type ElectionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   ruleExecutions?: boolean | Prisma.Election$ruleExecutionsArgs<ExtArgs>
   auditAnchors?: boolean | Prisma.Election$auditAnchorsArgs<ExtArgs>
   simulationSession?: boolean | Prisma.Election$simulationSessionArgs<ExtArgs>
+  merkleLedgers?: boolean | Prisma.Election$merkleLedgersArgs<ExtArgs>
   _count?: boolean | Prisma.ElectionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["election"]>
 
@@ -1741,6 +1916,7 @@ export type ElectionInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   ruleExecutions?: boolean | Prisma.Election$ruleExecutionsArgs<ExtArgs>
   auditAnchors?: boolean | Prisma.Election$auditAnchorsArgs<ExtArgs>
   simulationSession?: boolean | Prisma.Election$simulationSessionArgs<ExtArgs>
+  merkleLedgers?: boolean | Prisma.Election$merkleLedgersArgs<ExtArgs>
   _count?: boolean | Prisma.ElectionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ElectionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1757,6 +1933,7 @@ export type $ElectionPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     ruleExecutions: Prisma.$RuleExecutionPayload<ExtArgs>[]
     auditAnchors: Prisma.$ElectionAuditAnchorPayload<ExtArgs>[]
     simulationSession: Prisma.$ElectionSimulationSessionPayload<ExtArgs> | null
+    merkleLedgers: Prisma.$ElectionLedgerPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2174,6 +2351,7 @@ export interface Prisma__ElectionClient<T, Null = never, ExtArgs extends runtime
   ruleExecutions<T extends Prisma.Election$ruleExecutionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Election$ruleExecutionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RuleExecutionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditAnchors<T extends Prisma.Election$auditAnchorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Election$auditAnchorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ElectionAuditAnchorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   simulationSession<T extends Prisma.Election$simulationSessionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Election$simulationSessionArgs<ExtArgs>>): Prisma.Prisma__ElectionSimulationSessionClient<runtime.Types.Result.GetResult<Prisma.$ElectionSimulationSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  merkleLedgers<T extends Prisma.Election$merkleLedgersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Election$merkleLedgersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ElectionLedgerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2788,6 +2966,30 @@ export type Election$simulationSessionArgs<ExtArgs extends runtime.Types.Extensi
    */
   include?: Prisma.ElectionSimulationSessionInclude<ExtArgs> | null
   where?: Prisma.ElectionSimulationSessionWhereInput
+}
+
+/**
+ * Election.merkleLedgers
+ */
+export type Election$merkleLedgersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ElectionLedger
+   */
+  select?: Prisma.ElectionLedgerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ElectionLedger
+   */
+  omit?: Prisma.ElectionLedgerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ElectionLedgerInclude<ExtArgs> | null
+  where?: Prisma.ElectionLedgerWhereInput
+  orderBy?: Prisma.ElectionLedgerOrderByWithRelationInput | Prisma.ElectionLedgerOrderByWithRelationInput[]
+  cursor?: Prisma.ElectionLedgerWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ElectionLedgerScalarFieldEnum | Prisma.ElectionLedgerScalarFieldEnum[]
 }
 
 /**

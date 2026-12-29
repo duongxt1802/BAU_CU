@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { Suspense, lazy, useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import "./App.css";
 import RulesManagement from "./components/RulesManagement";
 import ClassesManagement from "./components/ClassesManagement";
@@ -23,6 +23,8 @@ type LoginResponse = {
   token: string;
   user: User;
 };
+
+const BlockchainPage = lazy(() => import("./components/blockchain/BlockchainPage"));
 
 function App() {
   const [studentCode, setStudentCode] = useState("");
@@ -1178,8 +1180,8 @@ function App() {
     if (!user) return;
 
     const allowedSections = user.role === "ADMIN"
-      ? ["Tổng quan", "Cuộc bầu cử", "Ứng viên", "Sinh viên", "Lớp học", "Báo cáo", "Quản lý quy tắc"]
-      : ["Tổng quan", "Cuộc bầu cử", "Lá phiếu", "Lịch sử bỏ phiếu", "Hồ sơ cá nhân"];
+      ? ["Tổng quan", "Cuộc bầu cử", "Ứng viên", "Sinh viên", "Lớp học", "Báo cáo", "Quản lý quy tắc", "Blockchain"]
+      : ["Tổng quan", "Cuộc bầu cử", "Lá phiếu", "Lịch sử bỏ phiếu", "Hồ sơ cá nhân", "Blockchain"];
 
     if (!allowedSections.includes(activeSection)) {
       setActiveSection("Tổng quan");
@@ -1523,18 +1525,20 @@ function App() {
               <button className={`side-link ${activeSection === "Lớp học" ? "active" : ""}`} onClick={() => setActiveSection("Lớp học")}><span>▦</span> Lớp học</button>
               <button className={`side-link ${activeSection === "Báo cáo" ? "active" : ""}`} onClick={() => setActiveSection("Báo cáo")}><span>▤</span> Báo cáo & thống kê</button>
               <button className={`side-link ${activeSection === "Quản lý quy tắc" ? "active" : ""}`} onClick={() => setActiveSection("Quản lý quy tắc")}><span>⚙</span> Quản lý quy tắc</button>
+              <button className={`side-link ${activeSection === "Blockchain" ? "active" : ""}`} onClick={() => setActiveSection("Blockchain")}><span>⛓</span> Blockchain</button>
             </> : <>
               <div className="sidebar-caption">Không gian bầu cử</div>
               <button className={`side-link ${activeSection === "Cuộc bầu cử" ? "active" : ""}`} onClick={() => setActiveSection("Cuộc bầu cử")}><span>◉</span> Cuộc bầu cử</button>
               <button className={`side-link ${activeSection === "Lá phiếu" ? "active" : ""}`} onClick={() => setActiveSection("Lá phiếu")}><span>▣</span> Lá phiếu của tôi</button>
               <button className={`side-link ${activeSection === "Lịch sử bỏ phiếu" ? "active" : ""}`} onClick={() => setActiveSection("Lịch sử bỏ phiếu")}><span>▤</span> Lịch sử bỏ phiếu</button>
+              <button className={`side-link ${activeSection === "Blockchain" ? "active" : ""}`} onClick={() => setActiveSection("Blockchain")}><span>⛓</span> Blockchain</button>
               <button className={`side-link ${activeSection === "Hồ sơ cá nhân" ? "active" : ""}`} onClick={() => setActiveSection("Hồ sơ cá nhân")}><span>♙</span> Hồ sơ cá nhân</button>
             </>}
           </aside>
 
           <div className="dashboard-main">
             <header className="app-navbar">
-              <div className="quick-search"><span>⌕</span><input placeholder={isAdmin ? "Tìm trang, cuộc bầu cử, ứng viên, sinh viên..." : "Tìm cuộc bầu cử..."} value={quickSearch} onChange={(e) => { setQuickSearch(e.target.value); if (actionError === "Không tìm thấy kết quả phù hợp.") setActionError(""); }} onKeyDown={(e) => { if (e.key !== "Enter") return; const query = quickSearch.trim().toLocaleLowerCase("vi"); if (!query) return; const pages = isAdmin ? ["Tổng quan", "Cuộc bầu cử", "Ứng viên", "Sinh viên", "Lớp học", "Báo cáo", "Quản lý quy tắc"] : ["Tổng quan", "Cuộc bầu cử", "Lá phiếu", "Lịch sử bỏ phiếu", "Hồ sơ cá nhân"]; const page = pages.find((item) => item.toLocaleLowerCase("vi").includes(query)); if (page) { setActiveSection(page); setActionError(""); return; } const election = elections.find((item) => String(item.title || "").toLocaleLowerCase("vi").includes(query)); if (election) { setActiveSection("Cuộc bầu cử"); setSelectedElectionId(election.id); setActionError(""); return; } if (isAdmin) { const candidateElection = elections.find((item) => item.candidates?.some((candidate:any) => [candidate.fullName,candidate.candidateCode].some((value) => String(value || "").toLocaleLowerCase("vi").includes(query)))); if (candidateElection) { setActiveSection("Ứng viên"); setSelectedElectionId(candidateElection.id); setActionError(""); return; } const student = students.find((item) => [item.fullName,item.studentCode,item.email].some((value) => String(value || "").toLocaleLowerCase("vi").includes(query))); if (student) { setActiveSection("Sinh viên"); setActionError(""); return; } } setActionError("Không tìm thấy kết quả phù hợp."); }} /></div>
+              <div className="quick-search"><span>⌕</span><input placeholder={isAdmin ? "Tìm trang, cuộc bầu cử, ứng viên, sinh viên..." : "Tìm cuộc bầu cử..."} value={quickSearch} onChange={(e) => { setQuickSearch(e.target.value); if (actionError === "Không tìm thấy kết quả phù hợp.") setActionError(""); }} onKeyDown={(e) => { if (e.key !== "Enter") return; const query = quickSearch.trim().toLocaleLowerCase("vi"); if (!query) return; const pages = isAdmin ? ["Tổng quan", "Cuộc bầu cử", "Ứng viên", "Sinh viên", "Lớp học", "Báo cáo", "Quản lý quy tắc", "Blockchain"] : ["Tổng quan", "Cuộc bầu cử", "Lá phiếu", "Lịch sử bỏ phiếu", "Hồ sơ cá nhân", "Blockchain"]; const page = pages.find((item) => item.toLocaleLowerCase("vi").includes(query)); if (page) { setActiveSection(page); setActionError(""); return; } const election = elections.find((item) => String(item.title || "").toLocaleLowerCase("vi").includes(query)); if (election) { setActiveSection("Cuộc bầu cử"); setSelectedElectionId(election.id); setActionError(""); return; } if (isAdmin) { const candidateElection = elections.find((item) => item.candidates?.some((candidate:any) => [candidate.fullName,candidate.candidateCode].some((value) => String(value || "").toLocaleLowerCase("vi").includes(query)))); if (candidateElection) { setActiveSection("Ứng viên"); setSelectedElectionId(candidateElection.id); setActionError(""); return; } const student = students.find((item) => [item.fullName,item.studentCode,item.email].some((value) => String(value || "").toLocaleLowerCase("vi").includes(query))); if (student) { setActiveSection("Sinh viên"); setActionError(""); return; } } setActionError("Không tìm thấy kết quả phù hợp."); }} /></div>
               <div className="navbar-actions">
                 <button className="navbar-tool notification-trigger" type="button" aria-label="Thông báo" title="Thông báo" aria-expanded={showNotifications} onClick={() => setShowNotifications(!showNotifications)}>🔔{unreadNotificationCount > 0 && <span className="notification-count">{unreadNotificationCount > 9 ? "9+" : unreadNotificationCount}</span>}</button>
                 <button className="navbar-tool" type="button" aria-label="Đổi giao diện sáng tối" title={darkMode ? "Chế độ sáng" : "Chế độ tối"} onClick={() => setDarkMode(!darkMode)}>{darkMode ? "☀" : "☾"}</button>
@@ -1799,6 +1803,7 @@ function App() {
 
               </section>}
 
+              {activeSection === "Blockchain" && <Suspense fallback={<div className="empty-state">Đang tải trang Blockchain...</div>}><BlockchainPage key={user.id} token={sessionStorage.getItem("evoting_token") || ""} isAdmin={isAdmin} /></Suspense>}
               {activeSection === "Lớp học" && isAdmin && <ClassesManagement token={sessionStorage.getItem("evoting_token") || ""} />}
 
               {activeSection === "Quản lý quy tắc" && isAdmin && <RulesManagement token={sessionStorage.getItem("evoting_token") || ""} elections={elections.map(item => ({ id: item.id, title: item.title, status: item.status }))} />}

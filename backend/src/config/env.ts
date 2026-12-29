@@ -15,6 +15,7 @@ export const envSchema = z.object({
   AUDIT_CONTRACT_CODE_HASH: z.preprocess(value => value === "" ? undefined : value, z.string().regex(/^0x[a-fA-F0-9]{64}$/).optional()),
   AUDIT_PUBLISHER_PRIVATE_KEY: z.preprocess(value => value === "" ? undefined : value, z.string().regex(/^0x[a-fA-F0-9]{64}$/).optional()),
   AUDIT_ENCRYPTION_KEY: z.preprocess(value => value === "" ? undefined : value, z.string().regex(/^[a-fA-F0-9]{64}$/).optional()),
+  LEDGER_CONTRACT_ADDRESS: z.preprocess(value => value === "" ? undefined : value, z.string().regex(/^0x[a-fA-F0-9]{40}$/).optional()),
   AUDIT_CONFIRMATIONS: z.coerce.number().int().min(1).default(2),
   AUDIT_RECONCILE_INTERVAL_MS: z.coerce.number().int().min(5000).default(60000),
   AUDIT_RECONCILE_BATCH_SIZE: z.coerce.number().int().min(1).max(100).default(20)
