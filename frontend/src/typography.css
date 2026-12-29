@@ -1,0 +1,276 @@
+html, body, #root, button, input, select, textarea, label, p, span, strong, small, a, li, td, th, option, code, h1, h2, h3, h4 {
+  font-family: var(--font-ui);
+}
+
+html, body, #root {
+  font-size: var(--text-body) !important;
+  line-height: var(--line-body) !important;
+}
+
+h1, .page-heading h1, .hero-main h1, .login-heading h2, .welcome-card h1 {
+  font-size: var(--text-page) !important;
+  line-height: var(--line-title) !important;
+  letter-spacing: 0 !important;
+}
+
+h2, .panel-heading h3, .hero-analytics h2, .student-welcome-card h2, .election-management-header h2, .student-profile-header h2 {
+  font-size: var(--text-section) !important;
+  line-height: var(--line-title) !important;
+  letter-spacing: 0 !important;
+}
+
+h3, h4, .rules-section-title h4, .rules-form h4, .rules-page-heading h3, .student-election-item h4, .student-account-form h4 {
+  font-size: var(--text-small-title) !important;
+  line-height: var(--line-title) !important;
+  letter-spacing: 0 !important;
+}
+
+p, label, .form-group label, .election-form label, .rules-form label, input, select, textarea, button,
+.primary-button, .secondary-button, .login-button, .logout-button, .refresh-button, .text-action,
+.danger-action, .side-link, .navbar-logout, .password-toggle, .rule-action-button, .student-election-action,
+.rules-tabs button, .rules-template-download, .rules-file-picker, .navbar-role, .user-name {
+  font-size: var(--text-body) !important;
+  line-height: var(--line-body) !important;
+  letter-spacing: 0 !important;
+}
+
+table, th, td, caption, .muted-note, .breadcrumb, .sidebar-caption, .page-heading p, .panel-heading p,
+.empty-state, .alert-success, .alert-error, .error-message, .status-pill, .role-badge, .live-badge,
+.metric-label, .metric-card small, .metric-trend, .activity-summary span, .status-legend, .chart-labels,
+.election-info p, .election-info small, td small, .student-list-summary, .student-pagination,
+.election-table-pagination, .rules-pagination, .report-legend li, .report-bar-row > div:first-child,
+.report-metric-grid span, .report-metric-grid small, .report-select, .audit-metadata-grid span,
+.audit-metadata-grid strong, .audit-metadata-grid code, .audit-history-item small, .audit-check-row,
+.audit-empty-copy, .audit-privacy-note, .login-security p, .api-status, .login-footer, .footer,
+.hero-features, .hero-kicker, .eyebrow, .hero-footer, .hero-pills span,
+.notification-summary, .notification-item-content small, .notification-footnote, .login-demo p,
+.rule-card p, .rule-card small, .rule-card strong, .rule-phase, .rule-condition, .rule-status,
+.rules-table-summary, .rules-import-heading > span, .login-heading p, .info-card h3, .info-card small,
+.notice-card h3, .notice-card p, .loading-screen, .sidebar-user strong, .sidebar-user small,
+.election-table-title strong, .election-table-title span, .election-table-dates > span,
+.election-management-table th, .table-wrap th, .table-wrap td, .rules-data-table thead th,
+.rules-data-table tbody td, .vote-receipt-eyebrow, .vote-receipt-note, .vote-receipt-footnote,
+.student-history-copy span, .student-history-copy small, .voting-note, .voting-success {
+  font-size: var(--text-table) !important;
+  line-height: var(--line-body) !important;
+}
+
+.notification-count, .notification-button i, .rule-code {
+  font-size: var(--text-min) !important;
+  line-height: var(--line-body) !important;
+}
+
+.page-heading h1, h1, h2, h3, h4 {
+  overflow: visible;
+  text-overflow: unset;
+}
+
+.primary-button, .secondary-button, .login-button, .logout-button, .refresh-button,
+.danger-action, .text-action, .rule-action-button, .navbar-logout {
+  min-height: 2.5rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  white-space: normal;
+}
+
+input, select, textarea, .quick-search input, .election-form input, .election-form textarea,
+.election-form select, .rules-form input, .rules-form select, .rules-form textarea,
+.student-directory-toolbar input, .student-directory-toolbar select, .report-select select {
+  min-height: 2.5rem;
+}
+
+th, td, .election-management-table th, .table-wrap th {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.brand, .sidebar-brand, .mobile-brand, .topbar .brand {
+  font-size: var(--text-section) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+}
+
+.metric-card > strong, .activity-summary strong, .report-metric-grid strong, .report-donut-value {
+  font-size: 1.5rem !important;
+  line-height: var(--line-title) !important;
+}
+
+:root, .dashboard {
+  --muted: #5c5668;
+}
+
+.page-heading p, .panel-heading p, .muted-note, .empty-state, .breadcrumb, .sidebar-caption,
+.sidebar-user small, .metric-card small, .activity-summary span, .status-legend, .chart-labels,
+.election-info p, .election-info small, td small, th, .table-wrap th, .info-card small,
+.notice-card p, .login-footer, .footer, .api-status, .login-security p, .input-wrap input::placeholder,
+.election-form input::placeholder, .quick-search, .audit-metadata-grid span, .audit-empty-copy,
+.audit-verification-result small, .audit-privacy-note, .audit-history-item small, .report-donut-label, .live-chart-axis {
+  color: #5c5668;
+}
+
+.eyebrow, .page-heading .eyebrow, .hero-kicker {
+  color: #5b4fd6;
+}
+
+.login-hero .eyebrow, .login-hero .hero-footer, .hero-analytics .hero-kicker, .student-welcome-card .hero-kicker {
+  color: #f4eeff;
+}
+
+.text-action, .refresh-button, .primary-button, .status-pill, .metric-icon.violet, .sidebar-logo {
+  color: inherit;
+}
+
+.primary-button {
+  background: #5b4fd6 !important;
+  color: #fff !important;
+}
+
+.text-action, .refresh-button {
+  color: #4a3fc0 !important;
+}
+
+.status-pill {
+  color: #3f3699 !important;
+  background: #eeedfd !important;
+}
+
+.status-pill.open, .live-badge, .metric-trend {
+  color: #0f7a3d !important;
+  background: #e8f9ef;
+}
+
+.live-badge.offline-badge, .status-pill.closed, .danger-action, .offline-badge {
+  color: #b42318 !important;
+}
+
+.status-pill.scheduled {
+  color: #0b6b80 !important;
+}
+
+.status-pill.draft {
+  color: #4b4754 !important;
+}
+
+.login-button {
+  background: #5b3ea0 !important;
+}
+
+.hero-analytics, .student-welcome-card {
+  color: #fff;
+}
+
+.theme-dark .page-heading p, .theme-dark .panel-heading p, .theme-dark .muted-note, .theme-dark .empty-state,
+.theme-dark .breadcrumb, .theme-dark th, .theme-dark .table-wrap th, .theme-dark td small,
+.theme-dark .sidebar-caption, .theme-dark .audit-metadata-grid span, .theme-dark .audit-empty-copy,
+.theme-dark .audit-history-item small, .theme-dark .report-metric-grid span, .theme-dark .report-metric-grid small {
+  color: #d0ccdc !important;
+}
+
+.theme-dark .text-action, .theme-dark .refresh-button {
+  color: #c9c2ff !important;
+}
+
+.election-management-table th,
+.rules-management .rules-data-table thead th,
+.vote-receipt-eyebrow,
+.notification-summary,
+.election-admin-dates small,
+.sidebar-caption,
+.hero-kicker,
+.eyebrow {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+h1, h2, h3, h4, .brand, .sidebar-brand, .mobile-brand, .hero-main h1, .login-button, .eyebrow, .role-badge, .password-toggle {
+  font-weight: 700 !important;
+}
+
+strong, th, .primary-button, .secondary-button, label, .side-link.active, .login-button {
+  font-weight: 600 !important;
+}
+
+p, span, td, small, input, select, textarea, button {
+  font-weight: 400;
+}
+
+.primary-button, .login-button, .brand, h1, h2, h3, h4, strong, .page-heading h1 {
+  font-weight: 700 !important;
+}
+
+.audit-metadata-grid span, .audit-check-row, .audit-empty-copy, .audit-election-name,
+.bulk-import-guide>small, .bulk-guide-field small, .bulk-import-guide footer,
+.rules-import .rules-csv-fields small, .rule-main-cell small, th, .table-wrap th,
+.election-management-table th, .report-donut-label, .login-footer, .footer, .api-status {
+  color: #5c5668 !important;
+}
+
+.audit-metadata-grid span, .audit-check-row b, .status-pill, .role-badge, .live-badge,
+.rule-code, .notification-count, .notification-label, .election-table-type,
+.bulk-guide-field>span, td small, .hero-footer, .chart-labels, .status-legend {
+  font-size: var(--text-min) !important;
+}
+
+.audit-metadata-grid span, .audit-check-row, table, th, td, .muted-note,
+.report-legend li, .report-metric-grid span, .status-pill, .role-badge {
+  font-size: var(--text-table) !important;
+}
+
+.hero-main h1 {
+  line-height: var(--line-title) !important;
+  overflow: visible;
+}
+
+.hero-main > p, .hero-features {
+  font-size: var(--text-body) !important;
+  line-height: var(--line-body) !important;
+}
+
+small, td strong, .election-table-counts strong, .election-workflow-note span,
+.bulk-import-guide small, .bulk-import-guide strong, .bulk-guide-field b, .bulk-guide-field small,
+.bulk-import-guide footer, .report-donut-label, .rules-version, .rule-type, .rule-code, .rule-status,
+.rules-check-list > strong, .rules-section-title span, .rules-form label, .rule-card p, .rule-card small,
+.rule-card strong, .rules-csv-help, .rules-csv-fields, .rules-import-actions > span, .rule-phase,
+.rule-condition, .rule-action-button, .rule-main-cell strong, .rule-main-cell small,
+.audit-status-pill, .audit-election-name, .audit-metadata-grid strong, .audit-metadata-grid code,
+.student-election-item-top, .student-election-item-top span, .student-election-item small,
+.student-history-copy span, .student-history-copy small {
+  font-size: var(--text-table) !important;
+  line-height: var(--line-body) !important;
+}
+
+@media (max-width: 900px) {
+  .dashboard-shell > .sidebar,
+  .sidebar {
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    flex: 0 0 auto !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    align-content: flex-start !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .page-heading h1 { font-size: 1.5rem !important; }
+  .heading-tools, .navbar-actions, .student-list-summary, .election-table-actions, .form-actions,
+  .rules-heading-actions, .report-heading-actions, .audit-actions {
+    flex-wrap: wrap;
+  }
+  .role-badge, .status-pill, .live-badge {
+    white-space: normal;
+  }
+  .login-page {
+    grid-template-columns: 1fr;
+  }
+  .login-hero {
+    min-height: auto;
+    padding: 1.5rem;
+  }
+  .hero-main h1 {
+    font-size: 1.5rem !important;
+  }
+}

@@ -1,0 +1,125 @@
+.reports-analytics { display: grid; gap: 20px; }
+.report-heading-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.report-metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.report-metric-grid article {
+  min-width: 0;
+  padding: 16px 18px;
+  border: 1px solid #eeedf3;
+  border-radius: 10px;
+  background: #faf9ff;
+}
+.report-metric-grid strong { display: block; color: #3d3850; font-size: 26px; font-weight: 650; }
+.report-metric-grid span { display: block; margin-top: 4px; color: #51495e; font-size: 13px; font-weight: 600; }
+.report-metric-grid small { display: block; margin-top: 6px; color: #625b6d; font-size: 12px; }
+.report-chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.report-donut { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 16px; align-items: center; }
+.report-donut svg { width: 180px; height: 180px; }
+.report-donut-value { fill: #3d3850; font-size: 22px; font-weight: 700; }
+.report-donut-label { fill: #625b6d; font-size: 11px; }
+.report-legend { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.report-legend li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 8px; align-items: center; color: #51495e; font-size: 12px; }
+.report-legend i { width: 10px; height: 10px; border-radius: 50%; }
+.report-legend strong { color: #3d3850; font-size: 12px; }
+.report-bars { display: grid; gap: 12px; margin: 8px 0 18px; }
+.report-bar-row > div:first-child { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; color: #51495e; font-size: 12px; }
+.report-bar-row span { min-width: 0; }
+.report-bar-row strong { color: #3d3850; white-space: nowrap; }
+.report-bar-track { height: 10px; overflow: hidden; border-radius: 20px; background: #f1f0f4; }
+.report-bar-track i { display: block; height: 100%; border-radius: inherit; }
+.report-filter-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 8px; }
+.report-select { display: grid; gap: 7px; margin: 0 0 16px; color: #51495e; font-size: 12px; font-weight: 600; }
+.report-select select {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #e8e7eb;
+  border-radius: 7px;
+  background: #fff;
+  color: #3d3850;
+  font: inherit;
+}
+.report-result-charts { margin: 18px 0; }
+.live-simulation-panel .live-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #eceaf3;
+  color: #51495e;
+  font-weight: 600;
+}
+.live-simulation-panel .live-badge.is-running {
+  background: #e5f8ee;
+  color: #1f8f4e;
+}
+.live-chart-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+.live-chart-card {
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid #eeedf3;
+  border-radius: 10px;
+  background: #fff;
+}
+.live-line-chart { width: 100%; height: auto; display: block; margin: 8px 0 12px; }
+.live-chart-axis { fill: #625b6d; font-size: 12px; }
+.live-election-list { display: grid; gap: 14px; margin-top: 16px; }
+.live-election-card {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid #eeedf3;
+  border-radius: 10px;
+  background: #fff;
+}
+.live-election-card.is-selected { border-color: #7367f0; box-shadow: 0 0 0 2px rgba(115, 103, 240, 0.16); }
+.live-monitor-panel { display: grid; gap: 16px; margin-top: 8px; }
+.live-election-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.live-election-top,
+.live-election-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.live-election-top strong { display: block; color: #3d3850; }
+.live-election-top small,
+.live-election-note,
+.live-election-metrics span { color: #51495e; }
+.live-election-metrics strong { color: #3d3850; }
+.live-election-note { margin: 0; }
+.theme-dark .live-chart-card,
+.theme-dark .live-election-card { background: #393751; border-color: #55536c; }
+.theme-dark .live-election-card.is-selected { border-color: #9e95f5; }
+.theme-dark .live-chart-axis { fill: #c2bfd0; }
+.theme-dark .live-line-chart line { stroke: #55536c; }
+.theme-dark .live-election-top strong,
+.theme-dark .live-election-metrics strong { color: #f1f0f7; }
+.theme-dark .live-election-top small,
+.theme-dark .live-election-note,
+.theme-dark .live-election-metrics span { color: #c2bfd0; }
+.theme-dark .live-simulation-panel .live-badge { background: #45435c; color: #f1f0f7; }
+.theme-dark .live-simulation-panel .live-badge.is-running { background: #1f4d38; color: #d9fbe8; }
+.theme-dark .report-metric-grid article,
+.theme-dark .report-select select { background: #393751; border-color: #55536c; color: #f1f0f7; }
+.theme-dark .report-metric-grid strong,
+.theme-dark .report-legend strong,
+.theme-dark .report-bar-row strong { color: #f1f0f7; }
+.theme-dark .report-metric-grid span,
+.theme-dark .report-metric-grid small,
+.theme-dark .report-legend li,
+.theme-dark .report-bar-row > div:first-child,
+.theme-dark .report-select { color: #c2bfd0; }
+.theme-dark .report-donut-value { fill: #f1f0f7; }
+.theme-dark .report-donut-label { fill: #c2bfd0; }
+.theme-dark .report-bar-track { background: #45435c; }
+.theme-dark .report-donut svg circle:first-child { stroke: #45435c; }
+@media (max-width: 980px) {
+  .report-metric-grid,
+  .report-chart-grid,
+  .report-filter-row,
+  .live-chart-grid,
+  .report-donut { grid-template-columns: 1fr; }
+  .report-donut { justify-items: center; }
+  .report-legend { width: 100%; }
+}

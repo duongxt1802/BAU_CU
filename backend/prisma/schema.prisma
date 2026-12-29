@@ -1,0 +1,317 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  STUDENT
+  ADMIN
+}
+
+enum ElectionStatus {
+  DRAFT
+  SCHEDULED
+  OPEN
+  CLOSED
+}
+
+enum ElectionType {
+  CLASS
+  YOUTH_UNION
+  STUDENT_ASSOCIATION
+  UNIVERSITY
+  CLUB
+  OTHER
+}
+
+enum RulePhase {
+  BEFORE_ELECTION_OPEN
+  BEFORE_RESULT_PUBLICATION
+}
+
+enum RuleOperator {
+  EQUALS
+  NOT_EQUALS
+  GREATER_THAN
+  GREATER_THAN_OR_EQUAL
+  LESS_THAN
+  LESS_THAN_OR_EQUAL
+  IN
+  NOT_IN
+}
+
+enum RuleGroupOperator {
+  AND
+  OR
+  NOT
+  SEQUENCE
+}
+
+enum RuleScope {
+  GLOBAL
+  GROUP_ONLY
+}
+
+enum AuditAnchorStatus {
+  PENDING
+  CONFIRMED
+  FAILED
+}
+
+model Student {
+  id             String              @id @default(uuid()) @db.Uuid
+  classId        String?             @db.Uuid
+  class          Class?              @relation(fields: [classId], references: [id], onDelete: SetNull)
+  studentCode    String              @unique
+  fullName       String
+  email          String              @unique
+  passwordHash   String
+  role           Role                @default(STUDENT)
+  eligibilities  Eligibility[]
+  participations VoteParticipation[]
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+
+  @@index([fullName])
+  @@index([classId])
+}
+
+model Class {
+  id        String    @id @default(uuid()) @db.Uuid
+  code      String    @unique
+  name      String
+  students  Student[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([name])
+}
+
+model Election {
+  id             String              @id @default(uuid()) @db.Uuid
+  title          String
+  description    String?
+  electionType   ElectionType        @default(OTHER)
+  startAt        DateTime
+  endAt          DateTime
+  status         ElectionStatus      @default(DRAFT)
+  statusChangeSource String?           @db.VarChar(20)
+  statusChangedAt    DateTime?
+  eligibleVoterCountSnapshot Int?
+  createdById    String              @db.Uuid
+  candidates     Candidate[]
+  eligibilities  Eligibility[]
+  participations VoteParticipation[]
+  ballots        Ballot[]
+  ruleSet        ElectionRuleSet?
+  ruleExecutions RuleExecution[]
+  auditAnchors   ElectionAuditAnchor[]
+  simulationSession ElectionSimulationSession?
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+
+  @@index([status])
+  @@index([startAt, endAt])
+}
+
+model Candidate {
+  id            String   @id @default(uuid()) @db.Uuid
+  electionId    String   @db.Uuid
+  candidateCode String
+  fullName      String
+  manifesto     String?
+  election      Election @relation(fields: [electionId], references: [id], onDelete: Cascade)
+  ballots       Ballot[]
+  createdAt     DateTime @default(now())
+
+  @@unique([electionId, candidateCode])
+  @@unique([electionId, id])
+  @@index([electionId])
+}
+
+model Eligibility {
+  id         String   @id @default(uuid()) @db.Uuid
+  electionId String   @db.Uuid
+  studentId  String   @db.Uuid
+  election   Election @relation(fields: [electionId], references: [id], onDelete: Cascade)
+  student    Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@unique([electionId, studentId])
+  @@index([studentId])
+}
+
+// Ghi nhan quyen da tham gia, co the truy ve sinh vien nhung khong chua lua chon.
+model VoteParticipation {
+  id         String   @id @default(uuid()) @db.Uuid
+  electionId String   @db.Uuid
+  studentId  String?  @db.Uuid
+  election   Election @relation(fields: [electionId], references: [id], onDelete: Cascade)
+  student    Student? @relation(fields: [studentId], references: [id], onDelete: SetNull)
+  createdAt  DateTime @default(now())
+
+  @@unique([electionId, studentId])
+  @@index([studentId])
+}
+
+// Phieu bau khong luu studentId; chi luu cuoc bau cu va ung vien duoc chon.
+// candidateId = null nghia la phieu trang.
+model Ballot {
+  id         String     @id @default(uuid()) @db.Uuid
+  electionId String     @db.Uuid
+  candidateId String?   @db.Uuid
+  election   Election   @relation(fields: [electionId], references: [id], onDelete: Cascade)
+  candidate  Candidate? @relation(fields: [electionId, candidateId], references: [electionId, id], onDelete: Restrict)
+  createdAt  DateTime   @default(now())
+
+  @@index([electionId, candidateId])
+}
+
+model ElectionSimulationSession {
+  electionId                 String   @id @db.Uuid
+  election                   Election @relation(fields: [electionId], references: [id], onDelete: Cascade)
+  baselineParticipationIds   Json
+  baselineBallotIds          Json
+  abstainedStudentIds        Json
+  createdAt                  DateTime @default(now())
+  updatedAt                  DateTime @updatedAt
+}
+
+
+model Rule {
+  id             String          @id @default(uuid()) @db.Uuid
+  code           String          @unique
+  name           String
+  description    String?
+  phase          RulePhase
+  failureMessage String
+  isActive       Boolean         @default(true)
+  scope          RuleScope       @default(GROUP_ONLY)
+  deletedAt      DateTime?
+  conditions     RuleCondition[]
+  groupItems     RuleGroupItem[]
+  executions     RuleExecution[]
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  @@index([phase, isActive])
+  @@index([deletedAt])
+}
+
+model RuleCondition {
+  id             String       @id @default(uuid()) @db.Uuid
+  ruleId         String       @db.Uuid
+  field          String
+  operator       RuleOperator
+  value          Json
+  conditionOrder Int          @default(0)
+  rule           Rule         @relation(fields: [ruleId], references: [id], onDelete: Cascade)
+
+  @@index([ruleId, conditionOrder])
+}
+
+model RuleGroup {
+  id               String            @id @default(uuid()) @db.Uuid
+  name             String
+  phase            RulePhase
+  operator         RuleGroupOperator
+  items            RuleGroupItem[]   @relation("RuleGroupItems")
+  childItems       RuleGroupItem[]   @relation("NestedRuleGroups")
+  openRuleSets     ElectionRuleSet[] @relation("ElectionOpenRuleGroup")
+  resultRuleSets   ElectionRuleSet[] @relation("ElectionResultRuleGroup")
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+
+  @@index([phase])
+}
+
+model RuleGroupItem {
+  id             String    @id @default(uuid()) @db.Uuid
+  groupId        String    @db.Uuid
+  ruleId         String?   @db.Uuid
+  childGroupId   String?   @db.Uuid
+  executionOrder Int       @default(0)
+  group          RuleGroup @relation("RuleGroupItems", fields: [groupId], references: [id], onDelete: Cascade)
+  rule           Rule?     @relation(fields: [ruleId], references: [id], onDelete: Restrict)
+  childGroup     RuleGroup? @relation("NestedRuleGroups", fields: [childGroupId], references: [id], onDelete: Restrict)
+
+  @@unique([groupId, executionOrder])
+  @@index([ruleId])
+  @@index([childGroupId])
+}
+
+model ElectionRuleSet {
+  id             String        @id @default(uuid()) @db.Uuid
+  electionId     String        @unique @db.Uuid
+  openGroupId    String?       @db.Uuid
+  resultGroupId  String?       @db.Uuid
+  isLocked       Boolean       @default(false)
+  lockedAt       DateTime?
+  version        Int           @default(1)
+  election       Election      @relation(fields: [electionId], references: [id], onDelete: Cascade)
+  openGroup      RuleGroup?    @relation("ElectionOpenRuleGroup", fields: [openGroupId], references: [id], onDelete: SetNull)
+  resultGroup    RuleGroup?    @relation("ElectionResultRuleGroup", fields: [resultGroupId], references: [id], onDelete: SetNull)
+  versions       RuleVersion[]
+  executions     RuleExecution[]
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
+
+model RuleVersion {
+  id         String           @id @default(uuid()) @db.Uuid
+  ruleSetId  String           @db.Uuid
+  version    Int
+  snapshot   Json
+  createdAt  DateTime         @default(now())
+  ruleSet    ElectionRuleSet  @relation(fields: [ruleSetId], references: [id], onDelete: Cascade)
+
+  @@unique([ruleSetId, version])
+}
+
+model RuleExecution {
+  id         String           @id @default(uuid()) @db.Uuid
+  electionId String           @db.Uuid
+  ruleSetId  String?          @db.Uuid
+  ruleId     String?          @db.Uuid
+  phase      RulePhase
+  passed     Boolean
+  message    String
+  context    Json
+  createdAt  DateTime         @default(now())
+  election   Election         @relation(fields: [electionId], references: [id], onDelete: Cascade)
+  ruleSet    ElectionRuleSet? @relation(fields: [ruleSetId], references: [id], onDelete: SetNull)
+  rule       Rule?            @relation(fields: [ruleId], references: [id], onDelete: SetNull)
+
+  @@index([electionId, createdAt])
+  @@index([ruleSetId, phase])
+  @@index([ruleId])
+}
+
+
+model ElectionAuditAnchor {
+  id                        String            @id @default(uuid()) @db.Uuid
+  electionId                String            @db.Uuid
+  electionRef               String            @unique @db.VarChar(66)
+  commitment                String            @db.VarChar(66)
+  snapshotVersion           Int               @default(1)
+  chainId                   BigInt
+  contractAddress           String            @db.VarChar(42)
+  contractCodeHash          String            @db.VarChar(66)
+  transactionHash           String?           @db.VarChar(66)
+  blockNumber               BigInt?
+  blockHash                 String?           @db.VarChar(66)
+  status                    AuditAnchorStatus @default(PENDING)
+  encryptedVerificationData String            @db.Text
+  errorMessage              String?
+  confirmedAt               DateTime?
+  createdAt                 DateTime          @default(now())
+  updatedAt                 DateTime          @updatedAt
+  election                  Election          @relation(fields: [electionId], references: [id], onDelete: Cascade)
+
+  @@index([electionId, createdAt])
+  @@index([status, updatedAt])
+}

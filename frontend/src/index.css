@@ -1,0 +1,47 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --font-ui: "Be Vietnam Pro", "Segoe UI", Roboto, sans-serif;
+  --text-page: 1.5rem;
+  --text-section: 1.25rem;
+  --text-small-title: 1.125rem;
+  --text-body: 1rem;
+  --text-table: 0.875rem;
+  --text-min: 0.75rem;
+  --line-body: 1.5;
+  --line-title: 1.3;
+  --ink: #3d3850;
+  --muted: #5c5668;
+  --purple: #5b4fd6;
+  --danger: #b42318;
+  --success: #0f7a3d;
+}
+
+html {
+  font-size: 100%;
+}
+
+html, body, #root {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100%;
+  width: 100%;
+  font-family: var(--font-ui);
+  line-height: var(--line-body);
+  color: var(--ink);
+}
+
+body {
+  min-height: 100vh;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid #347ee7;
+  outline-offset: 2px;
+}
